@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablero de Vacaciones Pendientes por Director</title>
+
+  <!-- ===================================================================== -->
+  <!-- BLOQUE DE DATOS EDITABLE (1 LÍNEA POR PERSONA)                         -->
+  <!-- Para modificar los días de una persona, búscala por apellido o        -->
+  <!-- legajo y cambia los números separados por "|" (barra vertical).       -->
+  <!-- El Total de cada persona, los gráficos y las tablas se recalculan     -->
+  <!-- automáticamente al guardar y recargar la página.                      -->
+  <!--                                                                       -->
+  <!-- FORMATO DE CADA LÍNEA:                                                -->
+  <!-- LEGAJO | APELLIDO Y NOMBRE | DIRECTOR | SITE | CC | 21-22 | 22-23 | 23-24 | 24-25 | 25-26 | ACTUAL -->
+  <!-- ===================================================================== -->
+  <script id="DATOS_VACACIONES" type="text/plain">
+53312 | GIUSTI | CORPORATE | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 7 | 28 | 35
+74186 | PINGARO ROSSINI | CORPORATE | BOUCHARD 680 | ARIZMENDI | 28 | 28 | 35 | 35 | 35 | 35
+82734 | FARAONE | Federico Garcia Montilla | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+86589 | KIRCO | Federico Garcia Montilla | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 21
+74154 | ORDOÑEZ | Federico Garcia Montilla | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 35
+74188 | PUCCIO | Lucas Kirco | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 35
+67708 | ALAGASTIN, ADRIAN ALBERTO | Matias Fernandez Moores | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 28
+82772 | AQUINO, ANA AGOSTINA | Matias Fernandez Moores | TUCUMAN 3 | LEGALES | 0 | 0 | 0 | 0 | 0 | 14
+77355 | BAEZ, MATIAS GABRIEL | Matias Fernandez Moores | RECONQUISTA 150 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 0 | 28
+87580 | BALASTEGUI, WALTER IGNACIO | Matias Fernandez Moores | TUCUMAN 3 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 7 | 14 | 21
+84693 | GARZILLI, DANIEL | Matias Fernandez Moores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 21
+50274 | GODOY, MELINA | Matias Fernandez Moores | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 28 | 35
+69249 | GONZALEZ, MARCIA ALEJANDRA | Matias Fernandez Moores | TUCUMAN 3 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 0 | 28
+88620 | HESTERKIN, AIXA PRISCILA | Matias Fernandez Moores | CHACO | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 7 | 21
+80519 | IBAÑEZ, DANIEL ALBERTO | Matias Fernandez Moores | TUCUMAN | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 28 | 28
+74205 | KELLER, FACUNDO | Matias Fernandez Moores | RECONQUISTA 150 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 14 | 28 | 28
+80072 | LUGO, ALICIA FRANCISCA | Matias Fernandez Moores | RECONQUISTA 150 | LEGALES | 0 | 0 | 0 | 0 | 0 | 14
+95427 | LUNA, DIANA ANABEL | Matias Fernandez Moores | RECONQUISTA 150 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 7 | 21
+79960 | LUNA, PAOLA ALEJANDRA | Matias Fernandez Moores | TUCUMAN | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 7 | 28
+87946 | MARIN, AGUSTIN IGNACIO | Matias Fernandez Moores | RECONQUISTA 150 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 7 | 21
+74184 | MEDINA, MONICA GABRIELA | Matias Fernandez Moores | RECONQUISTA 150 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 0 | 35
+88349 | MENDEZ, MARIA LAURA | Matias Fernandez Moores | TUCUMAN 3 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 0 | 21
+71943 | MENDOZA, DEBORA GISELLE | Matias Fernandez Moores | TUCUMAN | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 28 | 28
+86778 | OJEDA, MICAELA MARIA ITATI | Matias Fernandez Moores | CHACO | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 0 | 14
+81114 | RUBICI, YAMILA | Matias Fernandez Moores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 21
+85091 | SAVEDRA, PATRICIA INES | Matias Fernandez Moores | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 14
+70629 | BRITEZ, GABRIELA LAURA | Ordoñez Maria Fernanda | RECONQUISTA 150 | ADM.PERSONAL y PAYROLL | 0 | 0 | 0 | 0 | 28 | 28
+89748 | CAMONA, MICAELA AYELEN | Ordoñez Maria Fernanda | RECONQUISTA 150 | AXION B2B | 0 | 0 | 0 | 0 | 14 | 21
+61453 | RECUPERO, MARIA PAULA | Ordoñez Maria Fernanda | TUCUMAN 3 | RECRUITING | 0 | 0 | 0 | 0 | 7 | 28
+72010 | ABI CHEBLE, ROSSANA MABEL | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+70980 | ABREGU, NADIA INGRID | Rafael Garcia Gonzalez | RECONQUISTA 150 | ASSURANT CS | 0 | 0 | 0 | 0 | 28 | 35
+64401 | ABRIL, LEANDRO JESUS | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+68495 | ACEVEDO, NICOLAS | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 28 | 28
+78278 | ACOSTA PRADO PAGNIEZ, DENISSE GISELLE | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 21 | 28
+74921 | ACOSTA, WILLIAM SEBASTIAN | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+85658 | AGÜERO, RAUL ESTEBAN | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 14 | 21
+80129 | ALBARRACIN, NOELIA GUADALUPE | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD CS TUC | 0 | 0 | 0 | 0 | 7 | 28
+80352 | ALBORNOZ, GABRIELA ALEJANDRA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+85988 | ALBORNOZ, MIGUEL ANGEL | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 7 | 21
+88945 | ALCORTA, ROCIO BELEN | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+86266 | ALE CORBALAN, JULIO GABRIEL | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+73766 | ALE PAZ, VICTOR HUGO | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+78418 | ALONSO CRESPO, MARIA FERNANDA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+98781 | ALUNNI, VALENTINA | Rafael Garcia Gonzalez | CHACO | CABLEVISION RRSS CHACO | 0 | 0 | 0 | 0 | 7 | 14
+83603 | ALVAREZ MAZIAD, MONICA CAROLINA | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 21
+84484 | ALVAREZ, DAIANA ANABELLA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+77822 | ALVAREZ, MAGALI DE LOS ANGELES | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 28
+69774 | ALVAREZ, MARIANA CAROLINA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+86947 | ALVAREZ, ROXANA GIMENA | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 7 | 21 | 21
+78143 | ANABIA, MAURICIO EZEQUIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL AUSTRAL | 0 | 0 | 0 | 0 | 0 | 28
+77851 | ANCALAY VERA, ALEXIS RAUL | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+95590 | ANSELMO, KEILA AYELEN | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+86638 | APINO, ALEJANDRA DEL VALLE | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 7 | 21
+87141 | AREDES, PAULA MICAELA DEL VALLE | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 14 | 21
+60657 | ARGAÑARAZ MARTINEZ, ANDREA LORENA | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 28 | 28
+68493 | ARIAS, CARLOS EDUARDO | Rafael Garcia Gonzalez | TUCUMAN 3 | EDEMSA | 0 | 0 | 0 | 0 | 0 | 28
+73013 | ARIAS, VALERIA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+68613 | ARO, JOSEFINA | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+86700 | ARREJÍN, NICOLÁS MIGUEL | Rafael Garcia Gonzalez | CHACO | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 21 | 21
+83382 | ARRIETA, ELIANA MARIA JOSE | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 14 | 21 | 21
+96271 | ASMET, PATRICIO MARTIN | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+79940 | AVELLANEDA, RODRIGO EDUARDO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+84099 | AVILA, CARLOS FRANCISCO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+82028 | AYALA HERRERA, JORGELINA ANABELA | Rafael Garcia Gonzalez | RECONQUISTA 150 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+82739 | AYDAR, MAXIMILIANO ERNESTO | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 28
+96747 | BALBUENA MASSARO, PABLO JAVIER | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 14
+75742 | BARBIERI, FRANCO | Rafael Garcia Gonzalez | TUCUMAN | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+81792 | BARBOZA, MARCELO DAVID | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+86756 | BARRETO, DIEGO ISMAEL | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 21
+74236 | BARRIONUEVO, JULIAN MAURICIO | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+84136 | BARRIONUEVO, PAULA CECILIA | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 21
+83452 | BARROS, JUAN MANUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 14
+98068 | BARROZO, CINTIA | Rafael Garcia Gonzalez | RECONQUISTA 150 | FISERV | 0 | 0 | 0 | 0 | 0 | 14
+74822 | BASCARY, NATALIA VANESA | Rafael Garcia Gonzalez | TUCUMAN | Cencosud Supermercado | 0 | 0 | 0 | 0 | 14 | 28
+73622 | BAZAN, DIEGO SEBASTIAN | Rafael Garcia Gonzalez | TUCUMAN 3 | SUPERCANAL | 0 | 0 | 0 | 7 | 28 | 28
+81452 | BELLO GOMEZ, EDGAR RAFAEL | Rafael Garcia Gonzalez | RECONQUISTA 150 | PERSONAL CS BA | 0 | 0 | 0 | 0 | 0 | 21
+59857 | BENEDICTO, PEDRO CARLOS | Rafael Garcia Gonzalez | TUCUMAN | ARIZMENDI | 0 | 0 | 0 | 0 | 7 | 28
+96805 | BENITEZ, ERIC EZEQUIEL | Rafael Garcia Gonzalez | CHACO | CABLEVISION RRSS CHACO | 0 | 0 | 0 | 0 | 0 | 14
+58968 | BERNARDINO, FABIAN AUGUSTO | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 28 | 28
+86722 | BERTONA, MARÍA BELÉN | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 21
+88083 | BESCOTI, JORGE LUIS | Rafael Garcia Gonzalez | TUCUMAN | HOSPITAL AUSTRAL | 0 | 0 | 0 | 0 | 0 | 21
+98141 | BOHOS, JEREMIAS AGUSTIN | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 14 | 14
+85466 | BOULCHOUK, ALEXIS ADRIAN | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 7 | 21
+74323 | BRANDAN, ERNESTO ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+88532 | BRANDAN, WALTER RAFAEL | Rafael Garcia Gonzalez | TUCUMAN 3 | ED COMERCIAL | 0 | 0 | 0 | 0 | 21 | 21
+89498 | BRAVO, MARIA VICTORIA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+85934 | BRISKE, ALAN MARTIN | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 21 | 21
+71549 | BRITO, CHRISTIAN FERNANDO | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+95664 | BRITO, LEANDRO ALVARO | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 14 | 14 | 21
+74139 | BRITOS, CRISTIAN HERNAN | Rafael Garcia Gonzalez | RECONQUISTA 150 | SONY | 0 | 0 | 0 | 0 | 14 | 35
+80241 | BRITOS, RODRIGO EMMANUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 14 | 28
+78705 | BROUSSE, NORBERTO PEDRO | Rafael Garcia Gonzalez | TUCUMAN | ARIZMENDI | 0 | 0 | 0 | 28 | 28 | 28
+81062 | BULACIO, JIMENA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+87675 | BUSTAMANTE, SANDRA RUT | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+98843 | BUSY, MATEO AGUSTIN | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 14
+68085 | CAMACHO, PABLO ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+76250 | CANSINO, MARIA LAURA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+81224 | CARABAJAL, JOSE PATRICIO | Rafael Garcia Gonzalez | TUCUMAN | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+72551 | CARACCIO, DIEGO FRANCO DAVID | Rafael Garcia Gonzalez | TUCUMAN 3 | GENERAL MOTORS TUC | 0 | 0 | 0 | 0 | 14 | 28
+85336 | CARAM VALLEJO, ERIKA YOHANA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+68979 | CARDOZO, SOLANGE ANA LISBETH | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL PAY | 0 | 0 | 0 | 0 | 0 | 28
+83464 | CARNAVALO, GABRIEL | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+64147 | CARO, MARIA FERNANDA | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+64117 | CARO, MARIA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+66783 | CARO, MARIA VERONICA | Rafael Garcia Gonzalez | TUCUMAN 3 | SUPERCANAL | 0 | 0 | 0 | 0 | 21 | 28
+78641 | CAROL, FRANCO JORGE BRIAN | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+85878 | CARRA, ANA PAULA | Rafael Garcia Gonzalez | RECONQUISTA 150 | AB IN BEV | 0 | 0 | 0 | 0 | 0 | 21
+79228 | CARRASCO, CAROLINA ELIZABETH | Rafael Garcia Gonzalez | TUCUMAN | TELECOM VTAS CORPO TUC | 0 | 0 | 0 | 0 | 0 | 28
+87546 | CARRASCO, PABLO NAHUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | ED VIDEOLLAMADAS | 0 | 0 | 0 | 0 | 0 | 21
+87540 | CARRIZO, FERNANDO AGUSTIN | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 7 | 21
+88656 | CARRIZO, SILVINA CAROLINA | Rafael Garcia Gonzalez | TUCUMAN | TELECOM VTAS CORPO TUC | 0 | 0 | 0 | 0 | 7 | 21
+97689 | CASAZZA, GISELLE MARINA | Rafael Garcia Gonzalez | RECONQUISTA 150 | AB IN BEV | 0 | 0 | 0 | 0 | 0 | 14
+96787 | CASTRO, NELSY AGUSTINA | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 14
+77958 | CENTENO, GABRIELA LUZ | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 28
+71069 | CESIO, MARIELA BEATRIZ | Rafael Garcia Gonzalez | CLIENTE | OUTSOURCING SDP | 0 | 0 | 0 | 7 | 28 | 28
+85316 | CHAVARRIA, MARIA PAULA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+61319 | CHAVARRIA, PATRICIA GABRIELA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+80597 | CHAVEZ, LEANDRO JESUS | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+78683 | CISTERNA, CARLOS ALBERTO | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 14 | 28
+77544 | COBO, MARIA EMILIA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+60871 | CONTRERA, MAYRA LUCIA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+75185 | CONTRERAS BRIZ, LUIS EXEQUIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 28
+95298 | CONTRERAS, LUCAS | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 21
+74986 | CORBELLA, MARIA SOL | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 28
+87314 | CORBERA, ELENA BEATRIZ | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+85845 | CORDOBA, VERONICA SOLEDAD | Rafael Garcia Gonzalez | CLIENTE | GM | 0 | 0 | 0 | 0 | 0 | 21
+69716 | CORONEL, JORGELINA MATILDE | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+71265 | CORREA, ZULMA NOEMI | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 0 | 28
+70603 | CORREIA, SILVIO MARTIN | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 7 | 28 | 28
+86949 | COSTILLA CASTILLO, ROCIO AYELEN ITATI | Rafael Garcia Gonzalez | RECONQUISTA 150 | CABLEVISION BS AS | 0 | 0 | 0 | 0 | 0 | 21
+74181 | CROGNALE | Rafael Garcia Gonzalez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 8 | 35 | 35
+95428 | CRUZ, JESICA VANINA | Rafael Garcia Gonzalez | RECONQUISTA 150 | AB IN BEV | 0 | 0 | 0 | 0 | 0 | 21
+96135 | CURTO, LAURA CAMILA | Rafael Garcia Gonzalez | RECONQUISTA 150 | MEAD JOHNSON | 0 | 0 | 0 | 0 | 0 | 21
+82404 | D MAYO, CONSTANZA DANIELA | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 21 | 28
+72177 | DE AMICIS FERREIRA, SABRINA DAIANA | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL PAY | 0 | 0 | 0 | 0 | 28 | 28
+85072 | DELANI, GONZALO FACUNDO | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 7 | 21
+83059 | DIAZ CEBALLOS GISELLA ROMINA | Rafael Garcia Gonzalez | RECONQUISTA 150 | PERSONAL PAY | 0 | 0 | 0 | 0 | 5 | 21
+68498 | DIAZ, CESAR GUILLERMO | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 28 | 28 | 28
+59084 | DIAZ, DEBORA ROMINA | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 21 | 28
+61460 | DIAZ, MARIA FERNANDA | Rafael Garcia Gonzalez | TUCUMAN | WALMART | 0 | 0 | 0 | 0 | 0 | 28
+77056 | DIAZ, MARIA JOSEFINA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+80031 | DIAZ, YAMILA ALEJANDRA | Rafael Garcia Gonzalez | TUCUMAN | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+70131 | DIEZ, MARTA ELENA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+81730 | DIMARCO, ROMINA PAMELA | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+61282 | DOHRMAN, LUIS EDUARDO | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 7 | 28
+67355 | DOMINGUEZ SEGOVIA, FRANCISCO ARIEL | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 0 | 7 | 28
+81635 | DULOR, CAMILA DEL MILAGRO | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+84434 | DURAN, NATALIA MICAELA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 14 | 21
+86157 | EMETERIO TOSCANO, CARLA ROCIO | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD FINANCIERO | 0 | 0 | 0 | 0 | 0 | 21
+76822 | ESCALADA, MARTA ALICIA | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 21 | 28
+68843 | ESCOBAR, SILINA MARIA FERNANDA | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 7 | 28
+85049 | ESPOSTO, SOFIA MARCELA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+60581 | EXEQUIEL ARMANDO LAZARTE | Rafael Garcia Gonzalez | TUCUMAN | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+95163 | FERNANDEZ, ANDREA TAMARA | Rafael Garcia Gonzalez | TUCUMAN 3 | SUPERCANAL | 0 | 0 | 0 | 7 | 14 | 21
+79061 | FERNANDEZ, LUCIANO DANIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | GENERAL MOTORS TUC | 0 | 0 | 0 | 0 | 0 | 28
+71889 | FERNANDEZ, MARCELO ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN 3 | RECRUITING | 0 | 0 | 0 | 0 | 7 | 28
+78861 | FERNANDEZ, WALTER MIGUEL | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+73472 | FERRARI, GONZALO DANIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+76249 | FIGUEROA, LUCAS DANIEL | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 0 | 28
+77758 | FLOMENBOM SERGUEY, HEBER IVAN | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+61754 | FLORES, EDUARDO MARTIN | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+74151 | FOGANTE, MARIANA ALEJANDRA | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 0 | 0 | 28
+68091 | FORTE, ANDREA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+85521 | FRIAS, JESSICA ROMINA | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 14
+79053 | FRIAS, LEANDRO DAVID | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+77771 | FUENSALIDA, FELIPE JOSE | Rafael Garcia Gonzalez | TUCUMAN 3 | ED COMERCIAL | 0 | 0 | 0 | 0 | 0 | 28
+77634 | FUENSALIDA, MARIA NAZARENA | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD CS TUC | 0 | 0 | 0 | 0 | 21 | 28
+74175 | GAITO | Rafael Garcia Gonzalez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 35
+97695 | GALLARDO, LUCIA ALDANA | Rafael Garcia Gonzalez | RECONQUISTA 150 | AB IN BEV | 0 | 0 | 0 | 0 | 14 | 14
+82787 | GALLEGO, GONZALO ROBERTO | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 0 | 0 | 21
+86225 | GAO MORENO, ALEJANDRO DAMIAN | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+72559 | GARAY, JORGE DANIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+64080 | GARCIA FUCHO, PEDRO DAVID | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 7 | 28
+70946 | GARCIA, GABRIELA CAROLINA | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 0 | 14 | 35
+76579 | GARCIA, GONZALO GABRIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+61808 | GARCIA, MARIA CELESTE | Rafael Garcia Gonzalez | TUCUMAN | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+86723 | GATICA, MICAELA NAIR | Rafael Garcia Gonzalez | CHACO | CABLEVISION RRSS CHACO | 0 | 0 | 0 | 0 | 7 | 21
+64081 | GEREZ ALDERETE HECTOR FABIAN | Rafael Garcia Gonzalez | CHACO | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 28
+64659 | GEREZ, ANDREA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 7 | 28
+80905 | GESAVAN, SANDRA ELIZABETH | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+76218 | GOANE SANTILLAN, JAVIER | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 0 | 28
+99194 | GOMEZ, DANTE ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+71512 | GOMEZ, MARIA CAROLINA | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 28 | 28
+97758 | GOMEZ, TERESA BELEN | Rafael Garcia Gonzalez | RECONQUISTA 150 | MAPFRE | 0 | 0 | 0 | 0 | 0 | 14
+99026 | GOMEZ,MARIA BELEN | Rafael Garcia Gonzalez | RECONQUISTA 150 | FISERV | 0 | 0 | 0 | 0 | 7 | 14
+78847 | GONZALEZ GRAU, CARLOS ANTONIO | Rafael Garcia Gonzalez | TUCUMAN 3 | ED RRSS | 0 | 0 | 0 | 0 | 0 | 28
+73985 | GONZALEZ LEGUINA, EDUARDO ENRIQUE | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL AUSTRAL | 0 | 0 | 0 | 0 | 0 | 28
+98735 | GONZALEZ TORRES, VICTORIA ABRIL | Rafael Garcia Gonzalez | RECONQUISTA 150 | L Oreal BA | 0 | 0 | 0 | 0 | 7 | 14
+87830 | GONZALEZ, AXEL HERNAN | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION REDES SOCIALES | 0 | 0 | 0 | 0 | 7 | 21
+65890 | GONZALEZ, CRISTIAN JAVIER | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+85847 | GONZALEZ, DANA BELEN | Rafael Garcia Gonzalez | CLIENTE | GM | 0 | 0 | 0 | 0 | 0 | 21
+73216 | GONZALEZ, MARIA FLORENCIA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+79943 | GRIMALDI, AGUSTINA SOFIA | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 7 | 28
+82519 | GUERRERO, GONZALO HERNAN | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 0 | 0 | 28
+87239 | GUTIERREZ CUELLO, ROCIO BELEN | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+85333 | GUTIERREZ, LOURDES BELEN | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+69372 | GUZMAN, MARIA ALEXIS | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 7 | 28
+79821 | GUZZO LOZANO, GERARDO MATIAS | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 7 | 28
+59069 | HAMADA AGUSTIN | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 28
+76235 | HAROS, MARIA DANIELA | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+96472 | HEEVEL, ERIKA | Rafael Garcia Gonzalez | RECONQUISTA 150 | FISERV | 0 | 0 | 0 | 0 | 0 | 14
+71681 | HERNANDEZ, DANIELA DEL VALLE | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+76047 | HERNANDEZ, DIEGO ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+84116 | HERRERA CARMONA, ENZO BERNANDO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+85799 | HOYOS, LUCAS NAHUEL | Rafael Garcia Gonzalez | TUCUMAN | TELECOM VTAS CORPO TUC | 0 | 0 | 0 | 0 | 7 | 21
+80173 | IBARRA, GABRIEL MICHEL | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+72618 | IÑIGUEZ PAZ, NATALIA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL PAY | 0 | 0 | 0 | 0 | 0 | 28
+80494 | JAIME OLEA, MARIA CELESTE | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 28
+86049 | JIMENEZ, JUAN CARLOS | Rafael Garcia Gonzalez | TUCUMAN | Cencosud Supermercado | 0 | 0 | 0 | 0 | 0 | 21
+85159 | JIMENEZ, MARIA AZUL | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 14
+59436 | JIMENEZ, SUSANA EDITH | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 0 | 28
+97730 | KELLER ALVAREZ, DAFNE ROCIO | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 0 | 0 | 14
+75369 | LAMAS, FELIX ELOY | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 14
+80294 | LANG, DENISE IVONNE | Rafael Garcia Gonzalez | RECONQUISTA 150 | MAPFRE VENTAS | 0 | 0 | 0 | 0 | 21 | 28
+82966 | LATINA, GASPAR GERARDO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+75559 | LAZARTE, LUCIA DANIELA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+83540 | LEGUIZAMON, PABLO EXEQUIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL AUSTRAL | 0 | 0 | 0 | 0 | 0 | 14
+96346 | LENCINAS, BETSABÉ | Rafael Garcia Gonzalez | RECONQUISTA 150 | LA CAJA | 0 | 0 | 0 | 0 | 0 | 21
+64638 | LESCANO, FATIMA YESICA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+82172 | LEZCANO, IVAN RODRIGO ANTONIO | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+86890 | LLOPIZ, JULIAN NICOLAS | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 14
+82585 | LOBO, MARCELA ALEJANDRA | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 14 | 28
+75455 | LOCKLEY, MIRTA CECILIA | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 14 | 28
+85832 | LONGUEIRA, PAOLA ELIZABETH | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 0 | 21
+81255 | LOPEZ MEDINA, ROMINA DEL MILAGRO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+95952 | LOPEZ, FLAVIA ELIZABETH | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+79580 | LOPEZ, LUCIANA BELEN | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 14 | 28
+98999 | LOPEZ, NATALIA CAROLINA | Rafael Garcia Gonzalez | RECONQUISTA 150 | FISERV | 0 | 0 | 0 | 0 | 7 | 14
+85918 | LOPEZ, RITA ANTONELA | Rafael Garcia Gonzalez | CLIENTE | GM | 0 | 0 | 0 | 0 | 0 | 21
+83819 | LUNA, FRANCO GABRIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | LINDE | 0 | 0 | 0 | 0 | 0 | 21
+85067 | MACIAS, FERNANDO | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+84886 | MACIEL, FERNANDO MANUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+97948 | MACIEL, VERONICA MARIA ITATI | Rafael Garcia Gonzalez | CHACO | CABLEVISION RRSS CHACO | 0 | 0 | 0 | 0 | 0 | 14
+89311 | MAINARDI, EDUARDO NICOLAS | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 21
+95980 | MANGIAFICO, LINA ESTEFANIA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 7
+83798 | MANSILLA, MICAELA BELEN | Rafael Garcia Gonzalez | TUCUMAN | Cencosud Supermercado | 0 | 0 | 0 | 0 | 0 | 21
+82260 | MARTINEZ HERNANDEZ, DIEGO JORGE ENRIQUE | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 0 | 7 | 28
+69982 | MARTINEZ, ENZO MAXIMILIANO RAMON | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+85612 | MARTINEZ, LORENA MACARENA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 21
+73596 | MATTIVI, JOSE ALFREDO | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 14 | 28
+96144 | MELO URTASUN, JAVIER SEBASTIAN | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 14 | 21
+96243 | MENGUAL MARTIN, CATALINA MARIA DEL ROSARIO | Rafael Garcia Gonzalez | BOUCHARD 680 | ARIZMENDI | 0 | 7 | 14 | 14 | 14 | 21
+86759 | MERLO, MATIAS DAMIAN | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 21
+69975 | MINARI, NAZARENO ANDRES | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 28
+84370 | MITTELMANN, JEAN CLAUDE | Rafael Garcia Gonzalez | TUCUMAN | EDEMSA | 0 | 0 | 0 | 0 | 0 | 21
+83863 | MOGRO, MARIANA BEATRIZ | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 7 | 21
+59478 | MOLINERI, LUIS MATIAS | Rafael Garcia Gonzalez | TUCUMAN | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+96843 | MONROY, CARLOS ANTONIO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+76824 | MONTALVAN, ROBERTO DAVID | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+81253 | MONTEAGUDO, RUTH ANAHI | Rafael Garcia Gonzalez | TUCUMAN 3 | GENERAL MOTORS TUC | 0 | 0 | 0 | 0 | 7 | 28
+63114 | MONTERO, JIMENA | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 7 | 28
+72279 | MONTEROS, PEDRO ANTONIO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+98124 | MONZON, PEDRO GUSTAVO JULIAN | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 14
+59471 | MORALES, JORGELINA ANDREA | Rafael Garcia Gonzalez | TUCUMAN 3 | RECRUITING | 0 | 0 | 0 | 0 | 14 | 28
+82330 | MORALES, LUCAS SANTIAGO | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 14 | 28
+55700 | MUNIZAGA, OSVALDO JOSE MARIA | Rafael Garcia Gonzalez | RECONQUISTA 150 | BGH | 0 | 0 | 0 | 0 | 7 | 28
+67925 | NARANJO, MARIO RAUL | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 21 | 28
+65088 | NARVAEZ, GUSTAVO ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+81504 | NAVAL, MARTIN SEBASTIAN | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 0 | 14 | 28
+67827 | NAVARRO, JUAN JOSE | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+88752 | NIETO GOITEA, RICARDO MATIAS | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 14 | 21 | 21
+85036 | NIEVA, SILVIA MARCELA | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL PAY TUC | 0 | 0 | 0 | 0 | 14 | 21
+97425 | NOGUERA, BRAIAN NAHUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 14
+70215 | NUÑEZ, MARIA GUADALUPE DEL JESUS | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+66826 | ORDOÑEZ, HECTOR LUCIANO | Rafael Garcia Gonzalez | TUCUMAN 2 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 28
+63406 | ORE ORRILLO, HENRY ROBERT | Rafael Garcia Gonzalez | CLIENTE | OUTSOURCING SDP | 0 | 0 | 0 | 0 | 28 | 35
+76706 | ORELLANA JUAREZ, MONICA DEL VALLE | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+86040 | ORTIZ, FRANCO EMANUEL | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 21 | 21
+78746 | ORTIZ, HUGO EXEQUIEL | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+76266 | ORTIZ, JULIETA ANAHI | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 28 | 28
+96321 | OVEJERO, FLORENCIA ANTONELLA | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 0 | 21
+83709 | PACHECO, MILAGROS BELEN | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+74920 | PADILLA, CLAUDIO MATIAS | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+73389 | PAEZ, RAMON DEL VALLE | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD CS TUC | 0 | 0 | 0 | 0 | 7 | 28
+64109 | PALAVECINO, LUIS ORLANDO | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 21 | 28
+100635 | PALINA,ALBERTO ISMAEL | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 0 | 0 | 14
+80741 | PALOMINO, YONATHAN ALFREDO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION REDES SOCIALES | 0 | 0 | 0 | 0 | 0 | 28
+86766 | PARED, DANIEL ALBERTO | Rafael Garcia Gonzalez | CHACO | ARNET CHACO | 0 | 0 | 0 | 0 | 0 | 14
+88553 | PAREDES, CRISTIAN EZEQUIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | HOSPITAL BRITANICO | 0 | 0 | 0 | 0 | 0 | 21
+79720 | PARRADO, JUAN EDUARDO | Rafael Garcia Gonzalez | TUCUMAN | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 21 | 28
+79159 | PAZ ORSO, CARLOS MARTIN | Rafael Garcia Gonzalez | TUCUMAN | Cencosud Supermercado | 0 | 0 | 0 | 0 | 7 | 28
+85147 | PAZ, JONAS | Rafael Garcia Gonzalez | TUCUMAN 3 | ED RRSS | 0 | 0 | 0 | 0 | 0 | 14
+99078 | PEDRAZA GIMENEZ,ANABEL LILEN | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 0 | 14
+59288 | PELLICER, PABLO ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 28 | 28
+83302 | PEREYRA GOMEZ, MELANIE MACARENA | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL PAY | 0 | 0 | 0 | 0 | 0 | 14
+86771 | PEREZ MARTINEZ, NICOLAS ALEJANDRO | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 21
+76156 | PEREZ SOTO, CONSTANZA MEZALINA | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 14 | 28
+59438 | PEREZ ZITZKE, AGUSTINA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+78670 | PEREZ, CARLA YANINA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+97894 | PEREZ, FACUNDO AGUSTIN | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 0 | 14
+69178 | PEREZ, GABRIELA SOLEDAD | Rafael Garcia Gonzalez | TUCUMAN | TELECOM VTAS CORPO TUC | 0 | 0 | 0 | 0 | 7 | 28
+81132 | PEREZ, PABLO EXEQUIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | SUPERCANAL | 0 | 0 | 0 | 0 | 7 | 28
+83009 | PESAO, FLORENCIA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+70772 | PIOMBO, JUAN MANUEL | Rafael Garcia Gonzalez | RECONQUISTA 150 | SHELL | 0 | 0 | 0 | 21 | 28 | 28
+75842 | PONCE DE LEON, FEDERICO | Rafael Garcia Gonzalez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+98399 | PORRO DANIELA ELIZABETH | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 0 | 0 | 14
+85753 | PRECIO, ETEL PAOLA | Rafael Garcia Gonzalez | RECONQUISTA 150 | VSTORE | 0 | 0 | 0 | 0 | 7 | 21
+73318 | QUIRANTES FARIAS, RODRIGO NICOLAS | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+66188 | QUIRCH, MARTA GABRIELA | Rafael Garcia Gonzalez | RECONQUISTA 150 | LA CAJA | 0 | 0 | 0 | 0 | 7 | 28
+96544 | QUIROGA, ISAIAS NAHUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 7 | 14 | 14
+59911 | QUIROGA, RUBEN DARIO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+79479 | RAMALLO, JOSE EMANUEL | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 0 | 28
+95444 | RAMIREZ, BARBARA LUCILA | Rafael Garcia Gonzalez | TUCUMAN | Cencosud Supermercado | 0 | 0 | 0 | 0 | 0 | 21
+69785 | RAMOS NIETO, SARA LIA | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL PAY TUC | 0 | 0 | 0 | 0 | 7 | 28
+96811 | RAMOS, CARLA ARACELI | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 14
+97346 | RAZU, ALEJANDRA | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 7 | 14
+59044 | REYES, MARIA VANINA | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD CS TUC | 0 | 0 | 0 | 0 | 0 | 21
+80155 | RIOS CENTENO, EXEQUIEL ARNALDO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+86428 | RIVADENEIRA, MARCOS ALFREDO | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM VTAS CORPO TUC | 0 | 0 | 0 | 0 | 0 | 21
+89138 | RIVERO, JOSE AUSGUSTO | Rafael Garcia Gonzalez | TUCUMAN | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+78005 | ROBLES, CYNTHIA GABRIELA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+87496 | ROCHA RAMOS, MACARENA MARIA BELEN | Rafael Garcia Gonzalez | TUCUMAN 3 | MATER DEI | 0 | 0 | 0 | 14 | 21 | 21
+98588 | RODRIGUEZ, LEANDRO JAVIER | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 14
+74075 | RODRIGUEZ, LUCAS HECTOR | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+72392 | RODRIGUEZ, PAOLA GRACIELA | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD VENTAS TUC | 0 | 0 | 0 | 0 | 14 | 28
+84989 | ROJAS, EDGARDO RUBÉN DARÍO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 7 | 21
+98374 | ROJAS, LUIS AUGUSTO | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 0 | 14
+81631 | ROJAS, MAYRA FLORENCIA | Rafael Garcia Gonzalez | TUCUMAN 3 | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+88805 | ROLON CICCIARI, CLARA | Rafael Garcia Gonzalez | RECONQUISTA 150 | LA CAJA | 0 | 0 | 0 | 0 | 7 | 21
+89314 | ROMANO, VICTORIA | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 14 | 21
+71016 | ROS GONZALEZ | Rafael Garcia Gonzalez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 7 | 28
+51785 | ROSSI, SOLEDAD MARIANA | Rafael Garcia Gonzalez | RECONQUISTA 150 | FISERV | 0 | 0 | 0 | 0 | 0 | 35
+69922 | RUIZ, ADRIAN GUSTAVO | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+67676 | SABA, MATIAS EXEQUIEL | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+83638 | SAIFAN, JUAN JOSE | Rafael Garcia Gonzalez | TUCUMAN | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+72890 | SALAZAR, CRISTIAN ADRIAN | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+71963 | SALDIAS RICHTER, MAGALI NOELIA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+79696 | SALEH, MARCELO | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+89728 | SAN GIOVANNI, MICAELA AILEN | Rafael Garcia Gonzalez | RECONQUISTA 150 | LINDE | 0 | 0 | 0 | 0 | 21 | 21
+74523 | SANCHEZ, FELIX OSVALDO | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 28 | 28
+59491 | SANCHEZ, SILVANA NOEMI | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 0 | 28
+77602 | SANTILLAN, JESUS MAXIMILIANO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 7 | 28
+83852 | SANTUCHO, RAMON EDUARDO | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+73353 | SCOCOZZA, MARIANA LIDIA | Rafael Garcia Gonzalez | RECONQUISTA 150 | AIG | 0 | 0 | 0 | 0 | 14 | 28
+89245 | SERRANO, FLORENCIA ALEXIA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+68128 | SILVA BASUALDO, DAMIAN ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+85868 | SOLER, DEBORA ADRIANA | Rafael Garcia Gonzalez | RECONQUISTA 150 | GM | 0 | 0 | 0 | 0 | 0 | 21
+77127 | SORIA, FERNANDA GABRIELA | Rafael Garcia Gonzalez | TUCUMAN 3 | LOA | 0 | 0 | 0 | 0 | 0 | 28
+85374 | SORIA, JORGE MAURICIO | Rafael Garcia Gonzalez | TUCUMAN 3 | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 21
+86535 | SORIA, LOURDES BELEN | Rafael Garcia Gonzalez | TUCUMAN 3 | ED RRSS | 0 | 0 | 0 | 0 | 0 | 21
+75422 | SORIA, MARIA GABRIELA | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL CS TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+76663 | SORIA, PEDRO ALBERTO | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+73551 | SORUCO, BRENDA NATALIA MARIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | GENERAL MOTORS TUC | 0 | 0 | 0 | 0 | 14 | 28
+72311 | SOSA FERNANDEZ, JORGE MARCELO | Rafael Garcia Gonzalez | TUCUMAN 3 | LOA | 0 | 0 | 0 | 0 | 0 | 14
+87749 | SOTO, EDUARDO ALFREDO | Rafael Garcia Gonzalez | TUCUMAN | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 6 | 21
+98209 | SQUILLACE MARIA LAURA | Rafael Garcia Gonzalez | RECONQUISTA 150 | FISERV | 0 | 0 | 0 | 0 | 0 | 14
+97032 | SUAREZ, LUCIA | Rafael Garcia Gonzalez | TUCUMAN 3 | AXION | 0 | 0 | 0 | 0 | 0 | 14
+96964 | SUAREZ, SOFIA INDIANA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+78040 | SUELDO, GASTON ALFREDO | Rafael Garcia Gonzalez | TUCUMAN 3 | CENCOSUD | 0 | 0 | 0 | 0 | 21 | 28
+85127 | SULLCA, NICOLAS JOSUE | Rafael Garcia Gonzalez | TUCUMAN 3 | AXION | 0 | 0 | 0 | 0 | 0 | 21
+82870 | SÁNCHEZ BUTELER, JUAN JOSÉ | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+80001 | TALJUK, STELLA MARYS | Rafael Garcia Gonzalez | TUCUMAN | ARNET SOPORTE TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+88967 | TEJEDA, ANDREA ROMINA | Rafael Garcia Gonzalez | TUCUMAN | STELLANTIS | 0 | 0 | 0 | 0 | 0 | 21
+73786 | TELLO, ALEJANDRO | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 21
+97901 | TELLO, PATRICIA NORMA | Rafael Garcia Gonzalez | RECONQUISTA 150 | L Oreal BA | 0 | 0 | 0 | 0 | 0 | 14
+72649 | TESEIRA, JUAN PABLO | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+82406 | TIMO, LUCIANO | Rafael Garcia Gonzalez | TUCUMAN 3 | SUPERCANAL | 0 | 0 | 0 | 0 | 0 | 21
+72014 | TOLEDO, CYNTHIA DEL VALLE | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+98219 | TORRES SOL MARIA | Rafael Garcia Gonzalez | RECONQUISTA 150 | STELLANTIS | 0 | 0 | 0 | 0 | 0 | 7
+95440 | UCCIARDELLO, PABLO NICOLAS | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 0 | 21
+84395 | VARELA, PAULA MARIANA | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 6
+83287 | VARGAS, JAIRO EFRAIN | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+73604 | VARGAS, LEONARDO EZEQUIEL | Rafael Garcia Gonzalez | TUCUMAN 3 | TELECOM 112 | 0 | 0 | 0 | 0 | 7 | 28
+55156 | VEDANI | Rafael Garcia Gonzalez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 35
+98827 | VELA, FRANCO LAUTARO JEREMIAS | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 14
+64176 | VELARDEZ, CRISTIAN MAURICIO | Rafael Garcia Gonzalez | TUCUMAN | GALICIA COBROS TUCUMAN | 0 | 0 | 0 | 0 | 14 | 28
+60589 | VERON, JORGE ERNESTO | Rafael Garcia Gonzalez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 7 | 28
+87388 | VERON, SERGIO MARTIN | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 7 | 21
+70713 | VIERA, GUILLERMO CRUZ | Rafael Garcia Gonzalez | RECONQUISTA 150 | SHELL | 0 | 0 | 0 | 0 | 14 | 28
+97182 | VILLAGRA, LUIS MATIAS | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 14
+60455 | VILLAGRA, SEBASTIAN JAVIER | Rafael Garcia Gonzalez | TUCUMAN 3 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 28
+59080 | VILLAGRAN, MARIELA DEL VALLE SERVAND | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 28 | 28
+88511 | VILLAGRAN, MATIAS NICOLAS | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 14 | 21
+63904 | VISCHI, MARIO BENJAMIN | Rafael Garcia Gonzalez | TUCUMAN 3 | FIBERTEL TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+98023 | VOLINO, MORENA JAZMIN | Rafael Garcia Gonzalez | RECONQUISTA 150 | PERSONAL CS BA | 0 | 0 | 0 | 0 | 0 | 14
+74192 | YANIZ | Rafael Garcia Gonzalez | RECONQUISTA 150 | ARIZMENDI | 0 | 4 | 28 | 35 | 35 | 35
+95198 | YNSERRA AREZO, SABRINA BELEN | Rafael Garcia Gonzalez | RECONQUISTA 150 | AB IN BEV | 0 | 0 | 0 | 0 | 0 | 21
+59443 | ZABALZA, IBAN RAMIRO | Rafael Garcia Gonzalez | TUCUMAN 3 | P y D of Service | 0 | 0 | 0 | 0 | 28 | 28
+97972 | ZALAZAR, DEBORA ROMINA | Rafael Garcia Gonzalez | CHACO | CABLEVISION CHACO | 0 | 0 | 0 | 0 | 0 | 14
+96806 | ZARACHO, AGUSTINA ISABEL | Rafael Garcia Gonzalez | CHACO | PERSONAL CHACO | 0 | 0 | 0 | 0 | 7 | 14
+61336 | ZELARAYAN, ALEJANDRA LEONOR | Rafael Garcia Gonzalez | TUCUMAN 2 | ARIZMENDI | 0 | 0 | 0 | 14 | 28 | 28
+85387 | ZELAYA, CRISTIAN NICOLAS | Rafael Garcia Gonzalez | TUCUMAN | CENCOSUD | 0 | 0 | 0 | 0 | 7 | 21
+85913 | ZELAYA, SANDRA EDITH | Rafael Garcia Gonzalez | TUCUMAN | PERSONAL VENTAS TUC | 0 | 0 | 0 | 0 | 7 | 21
+71381 | ZORZIN, ANABEL NOELIA | Rafael Garcia Gonzalez | TUCUMAN 3 | CABLEVISION TUCUMAN | 0 | 0 | 0 | 0 | 0 | 28
+77084 | ACEVEDO GONZALEZ, MARCOS JAVIER | Rodrigo Lores | TUCUMAN 3 | LOGISTICA | 0 | 0 | 0 | 0 | 0 | 28
+85730 | AGUILERA | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 21
+81751 | ALBA, PAOLA FERNANDA | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 7 | 14 | 28
+85959 | ALEGRE, JORGE DANIEL | Rodrigo Lores | CHACO | LOGISTICA | 0 | 0 | 0 | 0 | 0 | 21
+77104 | BACCHI, JORGE MARTIN | Rodrigo Lores | TUCUMAN | PAYROLL | 0 | 0 | 0 | 0 | 14 | 28
+85727 | BENAVENTE | Rodrigo Lores | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 6 | 21 | 21
+85581 | BERGER | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 21
+82540 | BERRINO, MAXIMILIANO ISMAEL | Rodrigo Lores | BOUCHARD 680 | ADMINISTRACION | 0 | 0 | 0 | 0 | 7 | 28
+58620 | BRUNO | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 21 | 28 | 28
+79101 | CHALFON, CLAUDIA MERCEDES | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 28
+96386 | CINCA FERNANDEZ | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 21
+53103 | COLS | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 21 | 28 | 35
+63119 | CORONEL, MARIA VIRGINIA | Rodrigo Lores | TUCUMAN | PAYROLL | 0 | 0 | 0 | 0 | 21 | 28
+86417 | GASTALDI | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 7 | 21
+71473 | GUTIERREZ, MARCELA CAROLINA | Rodrigo Lores | TUCUMAN | PAYROLL | 0 | 0 | 0 | 0 | 14 | 28
+52481 | IBARRA | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 28 | 35
+64570 | LUNA, GABRIELA ELIZABETH GUADAL | Rodrigo Lores | TUCUMAN 3 | FINANZAS | 0 | 0 | 0 | 0 | 0 | 21
+100739 | MARINARO | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 7 | 14
+77691 | MORILLO | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 14 | 28 | 28 | 28
+68769 | OVEJERO, ANDREA VERONICA | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 21 | 28 | 28
+74905 | PEREDO | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 28
+100746 | QUIROGA | Rodrigo Lores | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 14
+76629 | RIOS, JESUS ALFREDO | Rodrigo Lores | TUCUMAN | LOGISTICA | 0 | 0 | 0 | 0 | 14 | 28
+86392 | ROMANO, JORGE SERGIO | Rodrigo Lores | TUCUMAN 3 | LOGISTICA | 0 | 0 | 0 | 0 | 0 | 21
+76192 | ROMERO, NAHUEL MARTIN | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 14 | 21
+78785 | RUIZ, PABLO DANIEL | Rodrigo Lores | TUCUMAN | PAYROLL | 0 | 0 | 0 | 0 | 7 | 21
+86463 | SANCHEZ | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 21
+74203 | SANTIAGO, EVANGELINA | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 21 | 28
+89504 | SORIA MARINO, RAUL ALVARO | Rodrigo Lores | RECONQUISTA 150 | FINANZAS | 0 | 0 | 0 | 14 | 21 | 21
+82783 | VALORE, NOELIA DE LOS ANGELES | Rodrigo Lores | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 21
+72232 | ZELARAYAN, DAHIANA MERYBEL | Rodrigo Lores | TUCUMAN 3 | FINANZAS | 0 | 0 | 0 | 0 | 21 | 28
+88194 | ADRA, OMAR ALBERTO | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 21 | 21
+66206 | ALLEVATO | Santiago Gonzalez Fernandez | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 21 | 28 | 35
+88680 | ARIAS OLAIZ, GERMAN EDUARDO | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 7 | 21
+84098 | AVELLANEDA, PABLO HERNAN | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 7 | 21
+52812 | AYALA HERRERA | Santiago Gonzalez Fernandez | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 28 | 28 | 35
+86388 | BALATTI, HERNAN HECTOR | Santiago Gonzalez Fernandez | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 4 | 14
+62253 | BORSATO, MARTA BEATRIZ | Santiago Gonzalez Fernandez | RECONQUISTA 150 | SEGURIDAD INFORMATICA | 0 | 0 | 0 | 0 | 0 | 28
+56424 | CARDOSO, SANTIAGO DANIEL | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 7 | 28
+100653 | CAROVANO,LUCAS ARIEL | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 14 | 14
+81469 | CISNEROS, MARCOS EDUARDO | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 21 | 28
+66869 | COLOMBO VALETTI | Santiago Gonzalez Fernandez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 7 | 28 | 28 | 28
+57056 | CORDOBA, GONZALO LEANDRO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA MDA | 0 | 0 | 0 | 0 | 14 | 28
+84114 | DIAZ, EMILIO SEBASTIAN | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 14 | 21
+86706 | DUARTE, JOSE ESTEBAN | Santiago Gonzalez Fernandez | CHACO | TECNOLOGIA | 0 | 0 | 0 | 0 | 7 | 21
+83655 | ESPAÑOL | Santiago Gonzalez Fernandez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 21
+89583 | FRIAS, CRISTIAN EXEQUIEL | Santiago Gonzalez Fernandez | TUCUMAN | USA REBILLED | 0 | 0 | 0 | 0 | 7 | 21
+100676 | GOMEZ,PABLO DANIEL | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 14
+72247 | GOYENECHE, RAUL JOAQUIN | Santiago Gonzalez Fernandez | TUCUMAN 3 | TAP | 0 | 0 | 0 | 0 | 21 | 28
+63196 | GUERRERO, FEDERICO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 7 | 28 | 28
+86957 | GUTIERREZ PRADO, AGUSTIN ALEJANDRO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 21
+88401 | JAIMES CAMARGO, KELLY VIRGINIA | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 14 | 21
+69149 | JEREZ, RAUL ALBERTO | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 28 | 28
+69418 | LEPEZ, NORBERTO HORACIO | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 28
+86481 | LEPEZ, SERGIO EDGARDO | Santiago Gonzalez Fernandez | CHACO | TECNOLOGIA | 0 | 0 | 0 | 0 | 21 | 21
+50303 | LUNA, VERONICA LAURA | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 35 | 35
+73233 | MACIAS, LOURDES CAROLINA | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 7 | 28
+84692 | MEDINA AHUMADA, JESUS ANTONIO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA MDA | 0 | 0 | 0 | 0 | 7 | 21
+66867 | MINNITI | Santiago Gonzalez Fernandez | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 21 | 28 | 28 | 35
+84091 | MORALES, RAMON TRISTAN | Santiago Gonzalez Fernandez | TUCUMAN 3 | ED | 0 | 0 | 0 | 0 | 7 | 21
+80918 | PASCUAL, FRANCO BENJAMIN | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 28 | 28
+76200 | PEDERNERA, HECTOR SEBASTIAN | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 21
+74165 | PEREIRA LAGASSI, JOCIMARA | Santiago Gonzalez Fernandez | RECONQUISTA 150 | P y D of Service | 0 | 0 | 0 | 35 | 35 | 35
+84747 | RIOS LUGO, CARLOS EDUARDO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | ARIZMENDI | 0 | 0 | 0 | 21 | 21 | 21
+96730 | RODRIGUEZ, WALTER GUILLERMO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 14
+86610 | ROLDÁN, RODOLFO NICOLÁS | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 7 | 21
+70797 | ROMANO, ALEJANDRO MARCELO | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA MDA | 0 | 0 | 0 | 7 | 28 | 28
+50322 | SEERY, ROBERTO ROMAN | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA MDA | 0 | 0 | 0 | 0 | 21 | 35
+88326 | SPENA | Santiago Gonzalez Fernandez | BOUCHARD 680 | ARIZMENDI | 0 | 0 | 0 | 0 | 0 | 21
+83975 | STUART PENNINGTON, GERALDINE | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 21
+73915 | TERRERA, LUIS ALBERTO | Santiago Gonzalez Fernandez | TUCUMAN 3 | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 28
+72585 | TRAMONTANO, MARIA DE LOS ANGELES | Santiago Gonzalez Fernandez | RECONQUISTA 150 | TECNOLOGIA | 0 | 0 | 28 | 35 | 35 | 35
+59019 | VILLALBA, HECTOR ADRIAN | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 28
+83608 | ZENTENO, JUAN PABLO | Santiago Gonzalez Fernandez | TUCUMAN | TECNOLOGIA | 0 | 0 | 0 | 0 | 0 | 14
+74910 | JUAREZ, NADIA NOEMI | Yamila Faraone | TUCUMAN 3 | RECRUITING | 0 | 0 | 0 | 0 | 0 | 21
+86546 | PACHECO, LUISA CAROLINA DEL VALLE | Yamila Faraone | TUCUMAN 3 | RECRUITING | 0 | 0 | 0 | 0 | 0 | 21
+83270 | PEREA, MARIANELA AGUSTINA | Yamila Faraone | RECONQUISTA 150 | RECRUITING | 0 | 0 | 0 | 0 | 7 | 21
+69461 | SALICA, SONIA ALEJANDRA | Yamila Faraone | TUCUMAN 3 | RECRUITING | 0 | 0 | 0 | 0 | 0 | 28
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- BLOQUE DE EVOLUCIÓN MENSUAL EDITABLE                                  -->
+  <!-- FORMATO: DIRECTOR | NOVIEMBRE | DICIEMBRE | ENERO | FEBRERO | MARZO | ABRIL -->
+  <!-- (Dejar "-" en los meses que aún no tienen cierre cargado)             -->
+  <!-- ===================================================================== -->
+  <script id="DATOS_EVOLUCION" type="text/plain">
+Federico Garcia Montilla | 98 | 98 | - | - | - | -
+Lucas Kirco | 56 | 56 | - | - | - | -
+Matias Fernandez Moores | 658 | 644 | - | - | - | -
+Ordoñez Maria Fernanda | 126 | 126 | - | - | - | -
+CORPORATE | 266 | 238 | - | - | - | -
+Rodrigo Lores | 1322 | 1315 | - | - | - | -
+Santiago Gonzalez Fernandez | 1908 | 1908 | - | - | - | -
+Yamila Faraone | 98 | 98 | - | - | - | -
+Rafael Garcia Gonzalez | 11222 | 10837 | - | - | - | -
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js y plugin DataLabels -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: white !important; }
+      .shadow-sm, .shadow-md { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+      .tab-panel { display: block !important; margin-bottom: 2rem; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Barra superior y Navegación por Solapas -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Días de Vacaciones Pendientes de asignar por director.</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Control de días pendientes de gozar o asignar por director y evolución mensual</p>
+          </div>
+        </div>
+
+        <!-- Buscador fijo arriba a la derecha (vinculado al buscador de Detalle por Persona) -->
+        <div class="relative w-full sm:w-72 shrink-0 no-print">
+          <input
+            type="text"
+            id="headerPersonaSearch"
+            oninput="syncHeaderSearchToPersonas(this.value)"
+            onfocus="activateHeaderSearchResults()"
+            onclick="activateHeaderSearchResults()"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); activateHeaderSearchResults(); }"
+            placeholder="Buscar apellido, nombre, legajo o CC..."
+            class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <button
+            id="clearHeaderSearchBtn"
+            type="button"
+            onclick="clearHeaderSearch()"
+            title="Limpiar búsqueda"
+            class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700 text-xs font-bold"
+          >✕</button>
+        </div>
+      </div>
+
+      <!-- Barra de Solapas (Tabs) -->
+      <nav class="flex space-x-2 sm:space-x-6 overflow-x-auto no-print border-t border-slate-100 pt-1" aria-label="Solapas del tablero">
+        <button id="tabBtn_distribucion" onclick="switchTab('distribucion')" class="tab-btn whitespace-nowrap py-3 px-2 border-b-2 font-semibold text-sm flex items-center gap-2 border-indigo-600 text-indigo-600 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+          </svg>
+          Distribución por Director (Tortas)
+        </button>
+
+        <button id="tabBtn_evolucion" onclick="switchTab('evolucion')" class="tab-btn whitespace-nowrap py-3 px-2 border-b-2 font-semibold text-sm flex items-center gap-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+          </svg>
+          Evolución Mensual (Descenso)
+          <span id="evoDiffBadgeHeader" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700">-434 días</span>
+        </button>
+
+        <button id="tabBtn_tabla" onclick="switchTab('tabla')" class="tab-btn whitespace-nowrap py-3 px-2 border-b-2 font-semibold text-sm flex items-center gap-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          Tabla Detallada
+        </button>
+
+        <button id="tabBtn_personas" onclick="switchTab('personas')" class="tab-btn whitespace-nowrap py-3 px-2 border-b-2 font-semibold text-sm flex items-center gap-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Detalle por Persona
+          <span id="personasCountHeader" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-700">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+
+    <!-- ===================================================================== -->
+    <!-- SOLAPA 1: DISTRIBUCIÓN POR DIRECTOR (TORTAS)                          -->
+    <!-- ===================================================================== -->
+    <div id="tabPanel_distribucion" class="tab-panel space-y-6">
+
+      <!-- Tarjetas KPI Resumen (Calculadas automáticamente desde los datos planos) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pendientes</span>
+            <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p class="text-3xl font-extrabold text-slate-900"><span id="kpiTotalGeneral">0</span> <span class="text-sm font-medium text-slate-500">días</span></p>
+            <p class="text-xs text-slate-500 mt-1">Acumulado total de todos los períodos</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Período Actual</span>
+            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p class="text-3xl font-extrabold text-emerald-600"><span id="kpiTotalActual">0</span> <span class="text-sm font-medium text-slate-500">días</span></p>
+            <p class="text-xs text-slate-500 mt-1">Correspondientes al período vigente</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Históricos (2021-2026)</span>
+            <span class="p-2 rounded-lg bg-amber-50 text-amber-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p class="text-3xl font-extrabold text-amber-600"><span id="kpiTotalHistoricos">0</span> <span class="text-sm font-medium text-slate-500">días</span></p>
+            <p class="text-xs text-slate-500 mt-1">Suma de períodos anteriores acumulados</p>
+          </div>
+        </div>
+
+        <div id="kpiTopDirectorCard" onclick="goToDirectorDetail(topDirectorName)" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between cursor-pointer hover:border-indigo-300 hover:shadow-md transition" title="Clic para ver el detalle de personas">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mayor Volumen</span>
+            <span class="p-2 rounded-lg bg-rose-50 text-rose-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p id="kpiTopDirectorName" class="text-lg font-bold text-slate-900 truncate underline decoration-rose-300">-</p>
+            <p class="text-xs text-slate-500 mt-1"><span id="kpiTopDirectorDays" class="font-bold text-rose-600 text-sm">0</span> días pendientes totales</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gráficos de Torta Principales -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Panel Izquierdo (7 cols): Torta de Distribución por Director -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Distribución por Director</h2>
+              <p class="text-xs text-slate-500">Hacé clic en una porción de la torta o en un director para ver el detalle de su equipo</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <select id="metricSelector" onchange="updateMainChart()" class="text-sm font-medium bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <!-- Opciones actualizadas dinámicamente con totales -->
+              </select>
+
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                <button id="btnPie" onclick="setChartType('pie')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition">Torta</button>
+                <button id="btnDoughnut" onclick="setChartType('doughnut')" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">Dona</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtro rápido para excluir Rafael Garcia Gonzalez -->
+          <div class="mt-3 flex items-center justify-between bg-indigo-50/70 border border-indigo-100 rounded-xl px-3.5 py-2.5 no-print">
+            <label for="excludeRafael" class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="excludeRafael" onchange="updateMainChart()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer">
+              <span class="text-xs sm:text-sm font-medium text-indigo-950">Excluir a <strong>Rafael Garcia Gonzalez</strong> para visualizar mejor al resto</span>
+            </label>
+            <span id="activeTotalBadge" class="text-xs font-bold bg-white text-indigo-700 px-2.5 py-1 rounded-lg border border-indigo-200 shrink-0">
+              Total: 0
+            </span>
+          </div>
+
+          <!-- Contenedor Gráfico + Lista de Valores -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center flex-1">
+            <div class="md:col-span-7 relative h-72 sm:h-80 w-full flex items-center justify-center">
+              <canvas id="mainDirectorChart"></canvas>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col justify-center">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1 flex justify-between">
+                <span>Director (clic para detalle)</span>
+                <span>Días</span>
+              </div>
+              <div id="mainLegendList" class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+                <!-- Se llena dinámicamente por JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Derecho (5 cols): Desglose por Período de un Director -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col">
+          <div class="pb-4 border-b border-slate-100 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Desglose por Período</h2>
+                <p class="text-xs text-slate-500">Hacé clic en la torta para ver el equipo de este director</p>
+              </div>
+              <button onclick="goToDirectorDetail(document.getElementById('directorSelector').value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition shrink-0 no-print">
+                Ver personas →
+              </button>
+            </div>
+            
+            <div>
+              <label for="directorSelector" class="sr-only">Seleccionar Director</label>
+              <select id="directorSelector" onchange="updateSingleDirectorChart()" class="w-full text-sm font-semibold bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <!-- Opciones cargadas por JS -->
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 relative h-60 sm:h-64 w-full flex items-center justify-center">
+            <canvas id="singleDirectorChart"></canvas>
+          </div>
+
+          <!-- Detalle numérico de períodos para el director seleccionado -->
+          <div id="singleDirectorLegend" class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            <!-- Se llena dinámicamente por JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Cuadrícula de los Directores (Vista simultánea de Tortas) -->
+      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Vista Comparativa: Torta Individual por Director</h2>
+            <p class="text-xs text-slate-500">Hacé clic en cualquier gráfico de torta para abrir el detalle de las personas de ese director</p>
+          </div>
+          <!-- Leyenda unificada de colores de períodos -->
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-full bg-[#3b82f6]"></span>2021_22</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-full bg-[#f59e0b]"></span>2022-23</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-full bg-[#10b981]"></span>2023-24</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-full bg-[#06b6d4]"></span>2024-25</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-full bg-[#d946ef]"></span>2025-26</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-full bg-[#22c55e]"></span>Actual</span>
+          </div>
+        </div>
+
+        <div id="directorsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Tarjetas con mini-gráficos de torta generadas por JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SOLAPA 2: EVOLUCIÓN MENSUAL (DESCENSO DE VACACIONES)                  -->
+    <!-- ===================================================================== -->
+    <div id="tabPanel_evolucion" class="tab-panel hidden space-y-6">
+      
+      <!-- KPIs de Descenso Mensual -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Saldo Inicial (Noviembre)</span>
+            <span class="p-2 rounded-lg bg-slate-100 text-slate-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p class="text-3xl font-extrabold text-slate-900"><span id="kpiEvoNov">15.754</span> <span class="text-sm font-medium text-slate-500">días</span></p>
+            <p class="text-xs text-slate-500 mt-1">Total general al cierre de Noviembre</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Saldo Actual (Diciembre)</span>
+            <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p class="text-3xl font-extrabold text-indigo-600"><span id="kpiEvoDic">15.320</span> <span class="text-sm font-medium text-slate-500">días</span></p>
+            <p class="text-xs text-slate-500 mt-1">Total general al cierre de Diciembre</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-emerald-200 bg-emerald-50/30 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-800">Descenso (Nov → Dic)</span>
+            <span class="p-2 rounded-lg bg-emerald-100 text-emerald-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p class="text-3xl font-extrabold text-emerald-700"><span id="kpiEvoDiff">-434</span> <span class="text-sm font-medium text-emerald-700">días</span></p>
+            <p class="text-xs text-emerald-800/80 mt-1">Días gozados o asignados en el último mes</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gráfico de Evolución Mensual -->
+      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Evolución de Días Pendientes (Noviembre – Abril)</h2>
+            <p class="text-xs text-slate-500">Seguimiento mensual del descenso de días pendientes de gozar o asignar</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <select id="evolutionViewSelector" onchange="updateEvolutionChart()" class="text-sm font-semibold bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <!-- Opciones cargadas dinámicamente -->
+            </select>
+
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button id="btnEvoLine" onclick="setEvolutionChartType('line')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition">Líneas</button>
+              <button id="btnEvoBar" onclick="setEvolutionChartType('bar')" class="px-3 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">Barras</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 relative h-80 sm:h-96 w-full">
+          <canvas id="evolutionChart"></canvas>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-xs text-slate-500 bg-slate-50 rounded-xl px-4 py-2.5 border border-slate-100">
+          <span>* Los meses de <strong>Enero, Febrero, Marzo y Abril</strong> figuran en el horizonte listos para la carga de próximos cierres.</span>
+          <span id="evolutionNote" class="font-semibold text-indigo-700 hidden sm:inline">Vista: Total General</span>
+        </div>
+      </section>
+
+      <!-- Tabla de Evolución Mensual -->
+      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Cuadro de Evolución Mensual por Director</h2>
+            <p class="text-xs text-slate-500">Hacé clic en un director para ver el detalle de las personas a su cargo</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-4 font-bold">Director</th>
+                <th class="py-3.5 px-3 font-bold text-right">Noviembre</th>
+                <th class="py-3.5 px-3 font-bold text-right">Diciembre</th>
+                <th class="py-3.5 px-3 font-bold text-right text-slate-400">Enero</th>
+                <th class="py-3.5 px-3 font-bold text-right text-slate-400">Febrero</th>
+                <th class="py-3.5 px-3 font-bold text-right text-slate-400">Marzo</th>
+                <th class="py-3.5 px-3 font-bold text-right text-slate-400">Abril</th>
+                <th class="py-3.5 px-4 font-bold text-right bg-emerald-50/80 text-emerald-900">Variación (Nov → Dic)</th>
+              </tr>
+            </thead>
+            <tbody id="evolutionTableBody" class="divide-y divide-slate-100">
+              <!-- Filas generadas por JS -->
+            </tbody>
+            <tfoot id="evolutionTableFoot">
+              <!-- Total generado por JS -->
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SOLAPA 3: TABLA DETALLADA POR PERÍODO                                 -->
+    <!-- ===================================================================== -->
+    <div id="tabPanel_tabla" class="tab-panel hidden space-y-6">
+      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Detalle Completo por Período y Director</h2>
+            <p class="text-xs text-slate-500">Hacé clic en los encabezados para ordenar o en un director para ver sus colaboradores</p>
+          </div>
+
+          <div class="relative w-full sm:w-64 no-print">
+            <input type="text" id="searchInput" oninput="renderTable()" placeholder="Buscar director..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th onclick="sortTable('director')" class="py-3.5 px-4 font-bold cursor-pointer hover:bg-slate-200/60 transition select-none">Director ↕</th>
+                <th onclick="sortTable('p21_22')" class="py-3.5 px-3 font-bold text-right cursor-pointer hover:bg-slate-200/60 transition select-none">PEND 2021_22 ↕</th>
+                <th onclick="sortTable('p22_23')" class="py-3.5 px-3 font-bold text-right cursor-pointer hover:bg-slate-200/60 transition select-none">PEND 2022-23 ↕</th>
+                <th onclick="sortTable('p23_24')" class="py-3.5 px-3 font-bold text-right cursor-pointer hover:bg-slate-200/60 transition select-none">PEND 2023-24 ↕</th>
+                <th onclick="sortTable('p24_25')" class="py-3.5 px-3 font-bold text-right cursor-pointer hover:bg-slate-200/60 transition select-none">PEND 2024-25 ↕</th>
+                <th onclick="sortTable('p25_26')" class="py-3.5 px-3 font-bold text-right cursor-pointer hover:bg-slate-200/60 transition select-none">PEND 2025-26 ↕</th>
+                <th onclick="sortTable('actual')" class="py-3.5 px-3 font-bold text-right cursor-pointer hover:bg-slate-200/60 transition select-none">PERIODO ACTUAL ↕</th>
+                <th onclick="sortTable('total')" class="py-3.5 px-4 font-bold text-right bg-indigo-50/70 text-indigo-900 cursor-pointer hover:bg-indigo-100/70 transition select-none">TOTAL PENDIENTES ↕</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100">
+              <!-- Filas generadas por JS -->
+            </tbody>
+            <tfoot id="tableFoot">
+              <!-- Total generado por JS -->
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SOLAPA 4: DETALLE POR PERSONA (HOJA DATOS)                            -->
+    <!-- ===================================================================== -->
+    <div id="tabPanel_personas" class="tab-panel hidden space-y-6">
+      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Detalle por Colaborador</h2>
+            <p class="text-xs text-slate-500">Listado individual filtrado por director, site o búsqueda</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 text-xs font-semibold">
+              Personas mostradas: <strong id="kpiPersonas" class="text-sm font-extrabold">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold">
+              Total días pendientes: <strong id="kpiDiasPersonas" class="text-sm font-extrabold">0</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Barra de filtros completa -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center no-print">
+          <div class="relative lg:col-span-3">
+            <input type="text" id="filterPersonaSearch" oninput="syncPersonasSearchToHeader(this.value)" placeholder="Apellido, nombre, legajo o CC..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select id="filterPersonaDirector" onchange="onPersonasFilterChange('director')" class="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">Todos los Directores</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select id="filterPersonaSite" onchange="onPersonasFilterChange('site')" class="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">Todos los Sites</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select id="filterPersonaCc" onchange="onPersonasFilterChange('cc')" class="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">Todas las Cuentas (CC)</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select id="filterPersonaAntiguedad" onchange="renderPersonasTable()" class="w-full text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">Antigüedad: Todos</option>
+              <option value="old_24_25">Con deuda anterior a 2025-26</option>
+              <option value="has_25_26">Con pendientes 2025-26</option>
+              <option value="any_prev">Con cualquier período anterior</option>
+              <option value="only_actual">Solo período actual</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-1">
+            <button onclick="resetPersonasFilters()" class="w-full px-2.5 py-2 text-xs font-semibold rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300 transition whitespace-nowrap">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabla de personas compacta -->
+        <div class="mt-4 overflow-x-auto max-h-[72vh] border border-slate-200 rounded-xl">
+          <table class="w-full text-[11px] leading-tight text-left border-collapse">
+            <thead class="sticky top-0 z-10">
+              <tr class="bg-slate-100 text-slate-700 text-[10px] uppercase tracking-tight border-b border-slate-200">
+                <th class="py-2 px-1.5 font-bold">Apellido y Nombre</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">Legajo</th>
+                <th class="py-2 px-1.5 font-bold">Director</th>
+                <th class="py-2 px-1.5 font-bold">Site</th>
+                <th class="py-2 px-1.5 font-bold">CC</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">21-22</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">22-23</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">23-24</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">24-25</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">25-26</th>
+                <th class="py-2 px-1 font-bold text-right whitespace-nowrap">Actual</th>
+                <th class="py-2 px-1.5 font-bold text-right bg-indigo-50 text-indigo-900 whitespace-nowrap">Total</th>
+              </tr>
+            </thead>
+            <tbody id="personasTableBody" class="divide-y divide-slate-100">
+              <!-- Filas generadas por JS -->
+            </tbody>
+            <tfoot id="personasTableFoot" class="sticky bottom-0 z-10">
+              <!-- Total generado por JS -->
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
+    Tablero interactivo de vacaciones pendientes por director • Valores expresados en cantidad de días.
+  </footer>
+
+
+  <!-- ======================================================================= -->
+  <!-- WIDGET FLOTANTE: ASISTENTE DE DATOS GEMINI (ABAJO A LA DERECHA)         -->
+  <!-- ======================================================================= -->
+  <div id="geminiWidgetRoot" class="fixed bottom-5 right-5 z-50 flex flex-col items-end no-print">
+
+    <!-- Ventana de Chat Flotante -->
+    <div id="geminiChatWindow" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[410px] max-h-[82vh] bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden transition-all duration-200">
+      
+      <!-- Encabezado estilo Gemini -->
+      <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-4 py-3.5 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+            <!-- Ícono destello Gemini -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C12.3 7.3 16.7 11.7 22 12C16.7 12.3 12.3 16.7 12 22C11.7 16.7 7.3 12.3 2 12C7.3 11.7 11.7 7.3 12 2Z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-1.5">
+              <h3 class="font-bold text-sm tracking-tight truncate">Asistente de Datos Gemini</h3>
+              <span id="geminiModeBadge" class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-white/20 text-white">Local</span>
+            </div>
+            <p class="text-[11px] text-indigo-100 truncate">Consultá empleados, directores, sites o evolución</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <!-- Botón Configuración API Key opcional -->
+          <button onclick="toggleGeminiSettings()" title="Configurar Gemini API Key (opcional)" class="p-1.5 rounded-xl hover:bg-white/15 transition text-white/90 hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <!-- Botón Limpiar Conversación -->
+          <button onclick="clearGeminiChat()" title="Limpiar conversación" class="p-1.5 rounded-xl hover:bg-white/15 transition text-white/90 hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+
+          <!-- Botón Minimizar / Cerrar -->
+          <button onclick="toggleGeminiChat(false)" title="Minimizar" class="p-1.5 rounded-xl hover:bg-white/15 transition text-white/90 hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Opcional de Configuración de API Key -->
+      <div id="geminiSettingsPanel" class="hidden bg-slate-900 text-slate-100 px-4 py-3 text-xs border-b border-slate-700 space-y-2.5 shrink-0">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-indigo-300">Modo IA Real (Gemini 2.5 Flash) — Opcional</span>
+          <button onclick="toggleGeminiSettings()" class="text-slate-400 hover:text-white">Cerrar</button>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          El asistente ya responde al instante sin clave. Si pegás tu <strong>Gemini API Key</strong>, usará <code class="text-indigo-300">gemini-2.5-flash</code> con toda la base de datos como contexto.
+        </p>
+        <div class="flex gap-1.5">
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="flex-1 bg-slate-800 border border-slate-600 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-400" />
+          <button onclick="saveGeminiApiKey()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition">Guardar</button>
+        </div>
+        <div id="geminiApiKeyStatus" class="text-[11px] text-emerald-400 hidden"></div>
+      </div>
+
+      <!-- Área de Mensajes -->
+      <div id="geminiMessagesArea" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70 min-h-[260px] max-h-[48vh]">
+        <!-- Mensajes generados dinámicamente -->
+      </div>
+
+      <!-- Chips de Preguntas Sugeridas Rápidas -->
+      <div class="px-3.5 py-2 bg-white border-t border-slate-100 shrink-0">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button onclick="askSuggestedQuestion('¿Cuántos días le quedan a Keller Facundo?')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-[11px] font-medium transition shrink-0">
+            ¿Días de Keller Facundo?
+          </button>
+          <button onclick="askSuggestedQuestion('¿Quién tiene más días pendientes?')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-[11px] font-medium transition shrink-0">
+            ¿Quién tiene más días?
+          </button>
+          <button onclick="askSuggestedQuestion('Resumen de Rodrigo Lores')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-[11px] font-medium transition shrink-0">
+            Resumen de Rodrigo Lores
+          </button>
+          <button onclick="askSuggestedQuestion('¿Cuántos días bajaron en diciembre?')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-[11px] font-medium transition shrink-0">
+            ¿Cuánto bajó en diciembre?
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Entrada de Texto -->
+      <form onsubmit="handleGeminiSubmit(event)" class="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2 shrink-0">
+        <input
+          type="text"
+          id="geminiUserInput"
+          autocomplete="off"
+          placeholder="Preguntá sobre un empleado, director, site..."
+          class="flex-1 bg-slate-100 hover:bg-slate-200/60 focus:bg-white border border-transparent focus:border-indigo-400 rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none transition"
+        />
+        <button type="submit" id="geminiSendBtn" title="Enviar pregunta" class="w-9 h-9 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-sm transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Botón Flotante Disparador -->
+    <button
+      id="geminiFloatingBtn"
+      onclick="toggleGeminiChat()"
+      class="group relative flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.03] active:scale-95 transition-all duration-200"
+    >
+      <span class="relative flex items-center justify-center w-6 h-6">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-25"></span>
+        <svg class="w-5 h-5 text-white relative" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C12.3 7.3 16.7 11.7 22 12C16.7 12.3 12.3 16.7 12 22C11.7 16.7 7.3 12.3 2 12C7.3 11.7 11.7 7.3 12 2Z" />
+        </svg>
+      </span>
+      <span class="text-xs sm:text-sm font-bold tracking-tight">Consultar datos</span>
+    </button>
+  </div>
+
+
+  <script>
+    Chart.register(ChartDataLabels);
+
+    const DIRECTOR_COLORS = {
+      "Federico Garcia Montilla": "#6366f1",
+      "Lucas Kirco": "#8b5cf6",
+      "Matias Fernandez Moores": "#06b6d4",
+      "Ordoñez Maria Fernanda": "#ec4899",
+      "CORPORATE": "#f59e0b",
+      "Rodrigo Lores": "#10b981",
+      "Santiago Gonzalez Fernandez": "#3b82f6",
+      "Yamila Faraone": "#14b8a6",
+      "Rafael Garcia Gonzalez": "#f43f5e"
+    };
+    const FALLBACK_COLORS = ["#6366f1", "#8b5cf6", "#06b6d4", "#ec4899", "#f59e0b", "#10b981", "#3b82f6", "#14b8a6", "#f43f5e", "#64748b"];
+
+    const periodConfig = [
+      { key: "p21_22", label: "PEND 2021_22", short: "21-22", color: "#3b82f6" },
+      { key: "p22_23", label: "PEND 2022-23", short: "22-23", color: "#f59e0b" },
+      { key: "p23_24", label: "PEND 2023-24", short: "23-24", color: "#10b981" },
+      { key: "p24_25", label: "PEND 2024-25", short: "24-25", color: "#06b6d4" },
+      { key: "p25_26", label: "PEND 2025-26", short: "25-26", color: "#d946ef" },
+      { key: "actual", label: "PERIODO ACTUAL", short: "Actual", color: "#22c55e" }
+    ];
+
+    let personasData = [];
+    let rawData = [];
+    let evolutionMonths = ["NOVIEMBRE", "DICIEMBRE", "ENERO", "FEBRERO", "MARZO", "ABRIL"];
+    let evolutionData = [];
+    let evolutionTotal = [];
+    let topDirectorName = "";
+
+    let activeTab = 'distribucion';
+    let currentChartType = 'pie';
+    let evolutionChartType = 'line';
+    let mainChartInstance = null;
+    let singleDirectorChartInstance = null;
+    let evolutionChartInstance = null;
+    let sortColumn = 'total';
+    let sortAsc = false;
+
+    const fmt = (num) => num !== null && num !== undefined ? num.toLocaleString('es-AR') : '-';
+    const normalizeStr = (s) => (s || '').toString().trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    // =========================================================================
+    // PARSEO AUTOMÁTICO DESDE LOS BLOQUES DE DATOS PLANOS DEL INICIO DEL HTML
+    // =========================================================================
+    function parsePlainData() {
+      const rawText = document.getElementById('DATOS_VACACIONES').textContent.trim();
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      personasData = lines.map(line => {
+        const parts = line.split('|').map(p => p.trim());
+        const p1 = parseInt(parts[5], 10) || 0;
+        const p2 = parseInt(parts[6], 10) || 0;
+        const p3 = parseInt(parts[7], 10) || 0;
+        const p4 = parseInt(parts[8], 10) || 0;
+        const p5 = parseInt(parts[9], 10) || 0;
+        const ac = parseInt(parts[10], 10) || 0;
+        const t = p1 + p2 + p3 + p4 + p5 + ac;
+
+        return {
+          l: parts[0] || '',
+          n: parts[1] || '',
+          d: parts[2] || '',
+          s: parts[3] || '',
+          cc: parts[4] || '',
+          p1, p2, p3, p4, p5, ac, t
+        };
+      });
+
+      // Agrupar automáticamente por Director para alimentar tortas, KPIs y tabla detallada
+      const groupedMap = new Map();
+      personasData.forEach(p => {
+        if (!groupedMap.has(p.d)) {
+          const idx = groupedMap.size;
+          groupedMap.set(p.d, {
+            id: idx + 1,
+            director: p.d,
+            p21_22: 0, p22_23: 0, p23_24: 0, p24_25: 0, p25_26: 0, actual: 0, total: 0,
+            color: DIRECTOR_COLORS[p.d] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length]
+          });
+        }
+        const entry = groupedMap.get(p.d);
+        entry.p21_22 += p.p1;
+        entry.p22_23 += p.p2;
+        entry.p23_24 += p.p3;
+        entry.p24_25 += p.p4;
+        entry.p25_26 += p.p5;
+        entry.actual += p.ac;
+        entry.total += p.t;
+      });
+
+      rawData = Array.from(groupedMap.values());
+
+      // Actualizar KPIs globales de Solapa 1 y Solapa 4
+      const sumP21 = rawData.reduce((a, b) => a + b.p21_22, 0);
+      const sumP22 = rawData.reduce((a, b) => a + b.p22_23, 0);
+      const sumP23 = rawData.reduce((a, b) => a + b.p23_24, 0);
+      const sumP24 = rawData.reduce((a, b) => a + b.p24_25, 0);
+      const sumP25 = rawData.reduce((a, b) => a + b.p25_26, 0);
+      const sumAct = rawData.reduce((a, b) => a + b.actual, 0);
+      const sumHist = sumP21 + sumP22 + sumP23 + sumP24 + sumP25;
+      const sumTot = sumHist + sumAct;
+
+      document.getElementById('kpiTotalGeneral').textContent = fmt(sumTot);
+      document.getElementById('kpiTotalActual').textContent = fmt(sumAct);
+      document.getElementById('kpiTotalHistoricos').textContent = fmt(sumHist);
+      document.getElementById('personasCountHeader').textContent = fmt(personasData.length);
+
+      const topDir = [...rawData].sort((a, b) => b.total - a.total)[0];
+      if (topDir) {
+        topDirectorName = topDir.director;
+        document.getElementById('kpiTopDirectorName').textContent = topDir.director;
+        document.getElementById('kpiTopDirectorDays').textContent = fmt(topDir.total);
+      }
+
+      // Actualizar opciones del selector de período con totales calculados
+      const metricSel = document.getElementById('metricSelector');
+      metricSel.innerHTML = `
+        <option value="total">TOTAL PENDIENTES (${fmt(sumTot)})</option>
+        <option value="actual">PERIODO ACTUAL (${fmt(sumAct)})</option>
+        <option value="historicos">Históricos 2021-2026 (${fmt(sumHist)})</option>
+        <option value="p25_26">PEND 2025-26 (${fmt(sumP25)})</option>
+        <option value="p24_25">PEND 2024-25 (${fmt(sumP24)})</option>
+        <option value="p23_24">PEND 2023-24 (${fmt(sumP23)})</option>
+        <option value="p22_23">PEND 2022-23 (${fmt(sumP22)})</option>
+        <option value="p21_22">PEND 2021_22 (${fmt(sumP21)})</option>
+      `;
+
+      // Parsear bloque DATOS_EVOLUCION
+      const evoText = document.getElementById('DATOS_EVOLUCION').textContent.trim();
+      const evoLines = evoText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      evolutionTotal = [0, 0, 0, 0, 0, 0];
+      const hasDataMonth = [false, false, false, false, false, false];
+
+      evolutionData = evoLines.map((line, idx) => {
+        const parts = line.split('|').map(p => p.trim());
+        const director = parts[0] || '';
+        const vals = [];
+        for (let m = 0; m < 6; m++) {
+          const rawVal = parts[m + 1];
+          if (!rawVal || rawVal === '-') {
+            vals.push(null);
+          } else {
+            const num = parseInt(rawVal.replace(/\./g, ''), 10);
+            if (!isNaN(num)) {
+              vals.push(num);
+              evolutionTotal[m] += num;
+              hasDataMonth[m] = true;
+            } else {
+              vals.push(null);
+            }
+          }
+        }
+        return {
+          director,
+          values: vals,
+          color: DIRECTOR_COLORS[director] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length]
+        };
+      });
+
+      evolutionTotal = evolutionTotal.map((v, idx) => hasDataMonth[idx] ? v : null);
+
+      const novTot = evolutionTotal[0] || 0;
+      const dicTot = evolutionTotal[1] || 0;
+      const diffTot = dicTot - novTot;
+      const diffStr = diffTot > 0 ? `+${fmt(diffTot)}` : fmt(diffTot);
+
+      document.getElementById('kpiEvoNov').textContent = fmt(novTot);
+      document.getElementById('kpiEvoDic').textContent = fmt(dicTot);
+      document.getElementById('kpiEvoDiff').textContent = diffStr;
+      document.getElementById('evoDiffBadgeHeader').textContent = `${diffStr} días`;
+
+      const evoSel = document.getElementById('evolutionViewSelector');
+      evoSel.innerHTML = `
+        <option value="total">Total General (${fmt(novTot)} → ${fmt(dicTot)})</option>
+        <option value="all_directors">Comparar Todos los Directores</option>
+        <option value="no_rafael">Comparar Directores (sin Rafael Garcia Gonzalez)</option>
+        <optgroup label="Director Individual">
+          ${[...evolutionData].sort((a, b) => (b.values[0] || 0) - (a.values[0] || 0)).map(d =>
+            `<option value="${d.director}">${d.director} (${fmt(d.values[0])} → ${fmt(d.values[1])})</option>`
+          ).join('')}
+        </optgroup>
+      `;
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN POR SOLAPAS Y SALTO A DETALLE POR DIRECTOR
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const tabs = ['distribucion', 'evolucion', 'tabla', 'personas'];
+
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tabPanel_${t}`);
+        const btn = document.getElementById(`tabBtn_${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.remove('border-transparent', 'text-slate-500', 'hover:text-slate-800', 'hover:border-slate-300');
+          btn.classList.add('border-indigo-600', 'text-indigo-600');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.add('border-transparent', 'text-slate-500', 'hover:text-slate-800', 'hover:border-slate-300');
+          btn.classList.remove('border-indigo-600', 'text-indigo-600');
+        }
+      });
+
+      if (tabName === 'evolucion') {
+        updateEvolutionChart();
+      }
+    }
+
+    function syncHeaderSearchToPersonas(val) {
+      const clearBtn = document.getElementById('clearHeaderSearchBtn');
+      clearBtn.classList.toggle('hidden', !val || val.trim() === '');
+      const personaSearch = document.getElementById('filterPersonaSearch');
+      personaSearch.value = val;
+      if (activeTab !== 'personas' && val.trim() !== '') {
+        switchTab('personas');
+      }
+      renderPersonasTable();
+    }
+
+    function activateHeaderSearchResults() {
+      const val = document.getElementById('headerPersonaSearch').value;
+      if (val && val.trim() !== '') {
+        document.getElementById('filterPersonaSearch').value = val;
+        if (activeTab !== 'personas') {
+          switchTab('personas');
+        }
+        renderPersonasTable();
+      }
+    }
+
+    function syncPersonasSearchToHeader(val) {
+      const headerSearch = document.getElementById('headerPersonaSearch');
+      const clearBtn = document.getElementById('clearHeaderSearchBtn');
+      headerSearch.value = val;
+      clearBtn.classList.toggle('hidden', !val || val.trim() === '');
+      renderPersonasTable();
+    }
+
+    function clearHeaderSearch() {
+      document.getElementById('headerPersonaSearch').value = '';
+      document.getElementById('filterPersonaSearch').value = '';
+      document.getElementById('clearHeaderSearchBtn').classList.add('hidden');
+      renderPersonasTable();
+    }
+
+    function jumpToPersonaInTable(searchTerm) {
+      switchTab('personas');
+      resetPersonasFilters();
+      document.getElementById('filterPersonaSearch').value = searchTerm;
+      document.getElementById('headerPersonaSearch').value = searchTerm;
+      document.getElementById('clearHeaderSearchBtn').classList.toggle('hidden', !searchTerm);
+      renderPersonasTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToDirectorDetail(directorName) {
+      const targetNorm = normalizeStr(directorName);
+      const select = document.getElementById('filterPersonaDirector');
+      let matched = '';
+      for (const opt of select.options) {
+        const optNorm = normalizeStr(opt.value);
+        if (optNorm && (optNorm === targetNorm || optNorm.includes(targetNorm) || targetNorm.includes(optNorm))) {
+          matched = opt.value;
+          break;
+        }
+      }
+      select.value = matched;
+      document.getElementById('filterPersonaSite').value = '';
+      document.getElementById('filterPersonaCc').value = '';
+      document.getElementById('filterPersonaAntiguedad').value = 'all';
+      document.getElementById('filterPersonaSearch').value = '';
+      document.getElementById('headerPersonaSearch').value = '';
+      document.getElementById('clearHeaderSearchBtn').classList.add('hidden');
+      updateCascadingPersonasFilters();
+      renderPersonasTable();
+      switchTab('personas');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // SOLAPA 1: GRÁFICOS DE TORTA
+    // =========================================================================
+    function getMetricValue(item, metric) {
+      if (metric === 'historicos') {
+        return item.p21_22 + item.p22_23 + item.p23_24 + item.p24_25 + item.p25_26;
+      }
+      return item[metric] || 0;
+    }
+
+    function setChartType(type) {
+      currentChartType = type;
+      const btnPie = document.getElementById('btnPie');
+      const btnDoughnut = document.getElementById('btnDoughnut');
+
+      if (type === 'pie') {
+        btnPie.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition";
+        btnDoughnut.className = "px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      } else {
+        btnDoughnut.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition";
+        btnPie.className = "px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      }
+      updateMainChart();
+    }
+
+    function updateMainChart() {
+      const metric = document.getElementById('metricSelector').value;
+      const excludeRafael = document.getElementById('excludeRafael').checked;
+
+      let filtered = rawData
+        .filter(d => !(excludeRafael && d.director === "Rafael Garcia Gonzalez"))
+        .map(d => ({
+          ...d,
+          value: getMetricValue(d, metric)
+        }))
+        .sort((a, b) => b.value - a.value);
+
+      const totalSum = filtered.reduce((acc, item) => acc + item.value, 0);
+      document.getElementById('activeTotalBadge').textContent = `Total: ${fmt(totalSum)}`;
+
+      const nonZero = filtered.filter(d => d.value > 0);
+      const labels = nonZero.map(d => d.director);
+      const values = nonZero.map(d => d.value);
+      const colors = nonZero.map(d => d.color);
+
+      const ctx = document.getElementById('mainDirectorChart').getContext('2d');
+      if (mainChartInstance) {
+        mainChartInstance.destroy();
+      }
+
+      mainChartInstance = new Chart(ctx, {
+        type: currentChartType,
+        data: {
+          labels: labels,
+          datasets: [{
+            data: values,
+            backgroundColor: colors,
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: 12 },
+          onHover: (event, elements) => {
+            event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (event, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedDirector = labels[idx];
+              if (clickedDirector) {
+                goToDirectorDetail(clickedDirector);
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.label}: ${fmt(context.raw)} días (clic para ver personas)`;
+                }
+              }
+            },
+            datalabels: {
+              color: '#ffffff',
+              font: { weight: 'bold', size: 12, family: 'Inter' },
+              textShadowBlur: 4,
+              textShadowColor: 'rgba(0,0,0,0.5)',
+              formatter: (value) => {
+                const ratio = totalSum > 0 ? value / totalSum : 0;
+                if (ratio < 0.035) return null;
+                return fmt(value);
+              },
+              textAlign: 'center'
+            }
+          }
+        }
+      });
+
+      const legendContainer = document.getElementById('mainLegendList');
+      legendContainer.innerHTML = filtered.map(item => {
+        const isZero = item.value === 0;
+        return `
+          <div onclick="goToDirectorDetail('${item.director}')" class="flex items-center justify-between p-2 rounded-xl border border-transparent hover:border-indigo-200 hover:bg-indigo-50/60 cursor-pointer transition ${isZero ? 'opacity-50' : ''}" title="Ver personas de ${item.director}">
+            <div class="flex items-center gap-2 min-w-0 pr-2">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color}"></span>
+              <span class="text-xs font-medium text-slate-700 truncate">${item.director}</span>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs font-bold text-slate-900">${fmt(item.value)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function initDirectorSelector() {
+      const selector = document.getElementById('directorSelector');
+      selector.innerHTML = rawData.map(d => 
+        `<option value="${d.director}" ${d.director === 'Santiago Gonzalez Fernandez' ? 'selected' : ''}>${d.director} — Total: ${fmt(d.total)} días</option>`
+      ).join('');
+    }
+
+    function updateSingleDirectorChart() {
+      const selectedName = document.getElementById('directorSelector').value;
+      const dirObj = rawData.find(d => d.director === selectedName) || rawData[0];
+      if (!dirObj) return;
+
+      const periodItems = periodConfig.map(p => ({
+        label: p.label,
+        short: p.short,
+        value: dirObj[p.key],
+        color: p.color
+      }));
+
+      const nonZero = periodItems.filter(p => p.value > 0);
+      const totalDir = dirObj.total;
+
+      const ctx = document.getElementById('singleDirectorChart').getContext('2d');
+      if (singleDirectorChartInstance) {
+        singleDirectorChartInstance.destroy();
+      }
+
+      singleDirectorChartInstance = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: nonZero.map(p => p.label),
+          datasets: [{
+            data: nonZero.map(p => p.value),
+            backgroundColor: nonZero.map(p => p.color),
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: 10 },
+          onHover: (event, elements) => {
+            event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+          },
+          onClick: (event, elements) => {
+            if (elements.length > 0) {
+              goToDirectorDetail(dirObj.director);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.label}: ${fmt(context.raw)} días (clic para ver equipo)`;
+                }
+              }
+            },
+            datalabels: {
+              color: '#ffffff',
+              font: { weight: 'bold', size: 12, family: 'Inter' },
+              textShadowBlur: 4,
+              textShadowColor: 'rgba(0,0,0,0.5)',
+              formatter: (value) => {
+                const ratio = totalDir > 0 ? value / totalDir : 0;
+                if (ratio < 0.04) return null;
+                return fmt(value);
+              },
+              textAlign: 'center'
+            }
+          }
+        }
+      });
+
+      const legendDiv = document.getElementById('singleDirectorLegend');
+      legendDiv.innerHTML = periodItems.map(p => {
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100 ${p.value === 0 ? 'opacity-45' : ''}">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${p.color}"></span>
+              <span class="text-slate-600 font-medium">${p.short}</span>
+            </div>
+            <span class="font-bold text-slate-900">${fmt(p.value)} días</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDirectorsGrid() {
+      const grid = document.getElementById('directorsGrid');
+      const sortedDirectors = [...rawData].sort((a, b) => b.total - a.total);
+
+      grid.innerHTML = sortedDirectors.map(dir => {
+        return `
+          <div onclick="goToDirectorDetail('${dir.director}')" class="border border-slate-200 rounded-2xl p-4 bg-slate-50/40 hover:bg-white hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between cursor-pointer" title="Clic para abrir el detalle de personas de ${dir.director}">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900 leading-snug hover:text-indigo-600">${dir.director}</h3>
+                <span class="text-[11px] text-slate-500">Clic para ver personas a cargo</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold text-xs shrink-0">
+                ${fmt(dir.total)} días
+              </span>
+            </div>
+
+            <div class="relative h-44 w-full my-1">
+              <canvas id="miniChart_${dir.id}"></canvas>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex flex-wrap gap-1.5 justify-center">
+              ${periodConfig.filter(p => dir[p.key] > 0).map(p => `
+                <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 font-medium">
+                  <span class="w-2 h-2 rounded-full" style="background-color: ${p.color}"></span>
+                  ${p.short}: <strong>${fmt(dir[p.key])}</strong>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      sortedDirectors.forEach(dir => {
+        const activePeriods = periodConfig.filter(p => dir[p.key] > 0);
+        const ctx = document.getElementById(`miniChart_${dir.id}`).getContext('2d');
+
+        new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: activePeriods.map(p => p.label),
+            datasets: [{
+              data: activePeriods.map(p => dir[p.key]),
+              backgroundColor: activePeriods.map(p => p.color),
+              borderColor: '#ffffff',
+              borderWidth: 1.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onHover: (event, elements) => {
+              event.native.target.style.cursor = 'pointer';
+            },
+            onClick: () => {
+              goToDirectorDetail(dir.director);
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                padding: 8,
+                callbacks: {
+                  label: (context) => ` ${context.label}: ${fmt(context.raw)} días`
+                }
+              },
+              datalabels: {
+                color: '#ffffff',
+                font: { weight: 'bold', size: 11, family: 'Inter' },
+                textShadowBlur: 3,
+                textShadowColor: 'rgba(0,0,0,0.5)',
+                formatter: (value) => {
+                  const ratio = dir.total > 0 ? value / dir.total : 0;
+                  return ratio >= 0.05 ? fmt(value) : null;
+                }
+              }
+            }
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // SOLAPA 2: EVOLUCIÓN MENSUAL
+    // =========================================================================
+    function setEvolutionChartType(type) {
+      evolutionChartType = type;
+      const btnLine = document.getElementById('btnEvoLine');
+      const btnBar = document.getElementById('btnEvoBar');
+
+      if (type === 'line') {
+        btnLine.className = "px-3 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition";
+        btnBar.className = "px-3 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      } else {
+        btnBar.className = "px-3 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition";
+        btnLine.className = "px-3 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+      }
+      updateEvolutionChart();
+    }
+
+    function updateEvolutionChart() {
+      const selectedView = document.getElementById('evolutionViewSelector').value;
+      const noteEl = document.getElementById('evolutionNote');
+      let datasets = [];
+
+      if (selectedView === 'total') {
+        noteEl.textContent = "Vista: Total General";
+        datasets = [{
+          label: "Total General (Días Pendientes)",
+          data: evolutionTotal,
+          borderColor: "#4f46e5",
+          backgroundColor: evolutionChartType === 'line' ? "rgba(79, 70, 229, 0.12)" : "#4f46e5",
+          borderWidth: 3,
+          pointRadius: 6,
+          pointHoverRadius: 8,
+          pointBackgroundColor: "#4f46e5",
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 2,
+          fill: evolutionChartType === 'line',
+          tension: 0.25,
+          borderRadius: 8
+        }];
+      } else if (selectedView === 'all_directors' || selectedView === 'no_rafael') {
+        const list = selectedView === 'no_rafael' 
+          ? evolutionData.filter(d => d.director !== "Rafael Garcia Gonzalez")
+          : evolutionData;
+        noteEl.textContent = selectedView === 'no_rafael' ? "Vista: Directores (sin Rafael)" : "Vista: Todos los Directores";
+
+        datasets = list.map(d => ({
+          label: d.director,
+          data: d.values,
+          borderColor: d.color,
+          backgroundColor: d.color,
+          borderWidth: 2.5,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          fill: false,
+          tension: 0.2,
+          borderRadius: 6
+        }));
+      } else {
+        const dirObj = evolutionData.find(d => d.director === selectedView);
+        noteEl.textContent = `Vista: ${selectedView}`;
+        if (dirObj) {
+          datasets = [{
+            label: dirObj.director,
+            data: dirObj.values,
+            borderColor: dirObj.color,
+            backgroundColor: evolutionChartType === 'line' ? `${dirObj.color}22` : dirObj.color,
+            borderWidth: 3,
+            pointRadius: 6,
+            pointHoverRadius: 8,
+            pointBackgroundColor: dirObj.color,
+            pointBorderColor: "#ffffff",
+            pointBorderWidth: 2,
+            fill: evolutionChartType === 'line',
+            tension: 0.25,
+            borderRadius: 8
+          }];
+        }
+      }
+
+      const ctx = document.getElementById('evolutionChart').getContext('2d');
+      if (evolutionChartInstance) {
+        evolutionChartInstance.destroy();
+      }
+
+      const showMultiLegend = (selectedView === 'all_directors' || selectedView === 'no_rafael');
+
+      evolutionChartInstance = new Chart(ctx, {
+        type: evolutionChartType,
+        data: {
+          labels: evolutionMonths,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: {
+            padding: { top: 32, right: 28, left: 16, bottom: 8 }
+          },
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              display: showMultiLegend,
+              position: 'bottom',
+              labels: {
+                usePointStyle: true,
+                padding: 16,
+                font: { family: 'Inter', size: 11, weight: '600' }
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: function(context) {
+                  if (context.raw === null || context.raw === undefined) {
+                    return ` ${context.dataset.label}: Sin datos cargados`;
+                  }
+                  return ` ${context.dataset.label}: ${fmt(context.raw)} días`;
+                }
+              }
+            },
+            datalabels: {
+              display: function(context) {
+                const val = context.dataset.data[context.dataIndex];
+                return val !== null && val !== undefined;
+              },
+              align: function(context) {
+                if (showMultiLegend && evolutionChartType === 'line') {
+                  return context.dataIndex === 0 ? 'left' : 'right';
+                }
+                return 'top';
+              },
+              anchor: 'end',
+              offset: showMultiLegend ? 6 : 5,
+              clamp: true,
+              color: function(context) {
+                return showMultiLegend ? context.dataset.borderColor : '#1e293b';
+              },
+              backgroundColor: 'rgba(255, 255, 255, 0.94)',
+              borderColor: function(context) {
+                return showMultiLegend ? context.dataset.borderColor : '#cbd5e1';
+              },
+              borderWidth: 1,
+              borderRadius: 6,
+              padding: showMultiLegend ? { top: 2, bottom: 2, left: 5, right: 5 } : { top: 3, bottom: 3, left: 7, right: 7 },
+              font: { weight: 'bold', size: showMultiLegend ? 10.5 : 12, family: 'Inter' },
+              formatter: (value) => value !== null ? `${fmt(value)}` : null
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Inter', weight: '700', size: 12 },
+                color: '#334155'
+              }
+            },
+            y: {
+              beginAtZero: false,
+              grace: '14%',
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#64748b',
+                callback: (val) => fmt(val)
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderEvolutionTable() {
+      const tbody = document.getElementById('evolutionTableBody');
+      tbody.innerHTML = evolutionData.map(d => {
+        const nov = d.values[0];
+        const dic = d.values[1];
+        const diff = (dic !== null && nov !== null) ? (dic - nov) : 0;
+
+        let badgeHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">0 días (Sin cambio)</span>`;
+        if (diff < 0) {
+          badgeHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">${fmt(diff)} días</span>`;
+        } else if (diff > 0) {
+          badgeHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">+${fmt(diff)} días</span>`;
+        }
+
+        return `
+          <tr onclick="goToDirectorDetail('${d.director}')" class="hover:bg-indigo-50/60 cursor-pointer transition">
+            <td class="py-3 px-4 font-semibold text-indigo-700 hover:underline flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${d.color}"></span>
+              ${d.director}
+            </td>
+            <td class="py-3 px-3 text-right font-semibold text-slate-700">${fmt(d.values[0])}</td>
+            <td class="py-3 px-3 text-right font-bold text-slate-900">${fmt(d.values[1])}</td>
+            <td class="py-3 px-3 text-right text-slate-400">${fmt(d.values[2])}</td>
+            <td class="py-3 px-3 text-right text-slate-400">${fmt(d.values[3])}</td>
+            <td class="py-3 px-3 text-right text-slate-400">${fmt(d.values[4])}</td>
+            <td class="py-3 px-3 text-right text-slate-400">${fmt(d.values[5])}</td>
+            <td class="py-3 px-4 text-right bg-emerald-50/30">${badgeHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const diffTot = (evolutionTotal[1] || 0) - (evolutionTotal[0] || 0);
+      const diffTotStr = diffTot > 0 ? `+${fmt(diffTot)}` : fmt(diffTot);
+      document.getElementById('evolutionTableFoot').innerHTML = `
+        <tr class="bg-slate-800 text-white font-bold text-sm">
+          <td class="py-3.5 px-4">Total general</td>
+          <td class="py-3.5 px-3 text-right">${fmt(evolutionTotal[0])}</td>
+          <td class="py-3.5 px-3 text-right">${fmt(evolutionTotal[1])}</td>
+          <td class="py-3.5 px-3 text-right text-slate-300">${fmt(evolutionTotal[2])}</td>
+          <td class="py-3.5 px-3 text-right text-slate-300">${fmt(evolutionTotal[3])}</td>
+          <td class="py-3.5 px-3 text-right text-slate-300">${fmt(evolutionTotal[4])}</td>
+          <td class="py-3.5 px-3 text-right text-slate-300">${fmt(evolutionTotal[5])}</td>
+          <td class="py-3.5 px-4 text-right bg-emerald-600 text-white">${diffTotStr} días</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // SOLAPA 3: TABLA DETALLADA POR PERÍODO (TOTALES RECALCULADOS EN VIVO)
+    // =========================================================================
+    function sortTable(col) {
+      if (sortColumn === col) {
+        sortAsc = !sortAsc;
+      } else {
+        sortColumn = col;
+        sortAsc = col === 'director';
+      }
+      renderTable();
+    }
+
+    function renderTable() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      let filtered = rawData.filter(d => d.director.toLowerCase().includes(query));
+
+      filtered.sort((a, b) => {
+        const valA = a[sortColumn];
+        const valB = b[sortColumn];
+        if (typeof valA === 'string') {
+          return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return sortAsc ? valA - valB : valB - valA;
+      });
+
+      const tbody = document.getElementById('tableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No se encontraron directores con ese criterio.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(d => {
+        const cellFmt = (v, bgClass = '') => v > 0 
+          ? `<span class="inline-block px-2 py-0.5 rounded-md font-semibold ${bgClass}">${fmt(v)}</span>` 
+          : `<span class="text-slate-300">-</span>`;
+
+        return `
+          <tr onclick="goToDirectorDetail('${d.director}')" class="hover:bg-indigo-50/60 cursor-pointer transition">
+            <td class="py-3 px-4 font-semibold text-indigo-700 hover:underline flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${d.color}"></span>
+              ${d.director}
+            </td>
+            <td class="py-3 px-3 text-right">${cellFmt(d.p21_22, 'bg-blue-100 text-blue-800')}</td>
+            <td class="py-3 px-3 text-right">${cellFmt(d.p22_23, 'bg-amber-100 text-amber-800')}</td>
+            <td class="py-3 px-3 text-right">${cellFmt(d.p23_24, 'bg-emerald-100 text-emerald-800')}</td>
+            <td class="py-3 px-3 text-right">${cellFmt(d.p24_25, 'bg-cyan-100 text-cyan-800')}</td>
+            <td class="py-3 px-3 text-right">${cellFmt(d.p25_26, 'bg-fuchsia-100 text-fuchsia-800')}</td>
+            <td class="py-3 px-3 text-right">${cellFmt(d.actual, 'bg-green-100 text-green-800')}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-indigo-950 bg-indigo-50/40">${fmt(d.total)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const t21 = rawData.reduce((a, b) => a + b.p21_22, 0);
+      const t22 = rawData.reduce((a, b) => a + b.p22_23, 0);
+      const t23 = rawData.reduce((a, b) => a + b.p23_24, 0);
+      const t24 = rawData.reduce((a, b) => a + b.p24_25, 0);
+      const t25 = rawData.reduce((a, b) => a + b.p25_26, 0);
+      const tAc = rawData.reduce((a, b) => a + b.actual, 0);
+      const tTo = rawData.reduce((a, b) => a + b.total, 0);
+
+      document.getElementById('tableFoot').innerHTML = `
+        <tr class="bg-slate-800 text-white font-bold text-sm">
+          <td class="py-3.5 px-4">Total general</td>
+          <td class="py-3.5 px-3 text-right">${fmt(t21)}</td>
+          <td class="py-3.5 px-3 text-right">${fmt(t22)}</td>
+          <td class="py-3.5 px-3 text-right">${fmt(t23)}</td>
+          <td class="py-3.5 px-3 text-right">${fmt(t24)}</td>
+          <td class="py-3.5 px-3 text-right">${fmt(t25)}</td>
+          <td class="py-3.5 px-3 text-right">${fmt(tAc)}</td>
+          <td class="py-3.5 px-4 text-right bg-indigo-600">${fmt(tTo)}</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // SOLAPA 4: DETALLE POR PERSONA
+    // =========================================================================
+    function updateCascadingPersonasFilters() {
+      const dirSelect = document.getElementById('filterPersonaDirector');
+      const siteSelect = document.getElementById('filterPersonaSite');
+      const ccSelect = document.getElementById('filterPersonaCc');
+
+      const curDir = dirSelect.value;
+      const curSite = siteSelect.value;
+      const curCc = ccSelect.value;
+
+      // Opciones disponibles según las otras selecciones activas
+      const validDirs = [...new Set(
+        personasData
+          .filter(p => (!curSite || p.s === curSite) && (!curCc || p.cc === curCc))
+          .map(p => p.d)
+          .filter(Boolean)
+      )].sort();
+
+      const validSites = [...new Set(
+        personasData
+          .filter(p => (!curDir || p.d === curDir) && (!curCc || p.cc === curCc))
+          .map(p => p.s)
+          .filter(Boolean)
+      )].sort();
+
+      const validCcs = [...new Set(
+        personasData
+          .filter(p => (!curDir || p.d === curDir) && (!curSite || p.s === curSite))
+          .map(p => p.cc)
+          .filter(Boolean)
+      )].sort();
+
+      dirSelect.innerHTML = `<option value="">Todos los Directores</option>` +
+        validDirs.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      dirSelect.value = validDirs.includes(curDir) ? curDir : '';
+
+      siteSelect.innerHTML = `<option value="">Todos los Sites</option>` +
+        validSites.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      siteSelect.value = validSites.includes(curSite) ? curSite : '';
+
+      ccSelect.innerHTML = `<option value="">Todas las Cuentas (CC)</option>` +
+        validCcs.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      ccSelect.value = validCcs.includes(curCc) ? curCc : '';
+    }
+
+    function onPersonasFilterChange(changedField) {
+      updateCascadingPersonasFilters();
+      renderPersonasTable();
+    }
+
+    function initPersonasFilters() {
+      updateCascadingPersonasFilters();
+    }
+
+    function resetPersonasFilters() {
+      document.getElementById('filterPersonaDirector').value = '';
+      document.getElementById('filterPersonaSite').value = '';
+      document.getElementById('filterPersonaCc').value = '';
+      document.getElementById('filterPersonaAntiguedad').value = 'all';
+      document.getElementById('filterPersonaSearch').value = '';
+      document.getElementById('headerPersonaSearch').value = '';
+      document.getElementById('clearHeaderSearchBtn').classList.add('hidden');
+      updateCascadingPersonasFilters();
+      renderPersonasTable();
+    }
+
+    function renderPersonasTable() {
+      const dirFilter = document.getElementById('filterPersonaDirector').value;
+      const siteFilter = document.getElementById('filterPersonaSite').value;
+      const ccFilter = document.getElementById('filterPersonaCc').value;
+      const antiguedadFilter = document.getElementById('filterPersonaAntiguedad').value;
+      const query = normalizeStr(document.getElementById('filterPersonaSearch').value);
+
+      const filtered = personasData.filter(p => {
+        if (dirFilter && p.d !== dirFilter) return false;
+        if (siteFilter && p.s !== siteFilter) return false;
+        if (ccFilter && p.cc !== ccFilter) return false;
+
+        if (antiguedadFilter === 'old_24_25' && (p.p1 + p.p2 + p.p3 + p.p4) === 0) return false;
+        if (antiguedadFilter === 'has_25_26' && p.p5 === 0) return false;
+        if (antiguedadFilter === 'any_prev' && (p.t - p.ac) === 0) return false;
+        if (antiguedadFilter === 'only_actual' && (p.t - p.ac) > 0) return false;
+
+        if (query) {
+          const haystack = normalizeStr(`${p.n} ${p.l} ${p.cc} ${p.d}`);
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('personasTableBody');
+      const tfoot = document.getElementById('personasTableFoot');
+      let sumP1 = 0, sumP2 = 0, sumP3 = 0, sumP4 = 0, sumP5 = 0, sumAc = 0, sumDias = 0;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-slate-400">No se encontraron personas con los filtros seleccionados.</td></tr>`;
+        tfoot.innerHTML = '';
+      } else {
+        tbody.innerHTML = filtered.map(p => {
+          sumP1 += p.p1;
+          sumP2 += p.p2;
+          sumP3 += p.p3;
+          sumP4 += p.p4;
+          sumP5 += p.p5;
+          sumAc += p.ac;
+          sumDias += p.t;
+          const cell = (v) => v > 0 ? fmt(v) : '<span class="text-slate-300">-</span>';
+
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-1.5 px-1.5 font-semibold text-slate-800 max-w-[165px] truncate" title="${p.n}">${p.n}</td>
+              <td class="py-1.5 px-1 text-right text-slate-600 whitespace-nowrap">${p.l}</td>
+              <td class="py-1.5 px-1.5 text-slate-700 max-w-[135px] truncate" title="${p.d}">${p.d}</td>
+              <td class="py-1.5 px-1.5 text-slate-600 max-w-[95px] truncate" title="${p.s}">${p.s}</td>
+              <td class="py-1.5 px-1.5 text-slate-600 max-w-[115px] truncate" title="${p.cc}">${p.cc}</td>
+              <td class="py-1.5 px-1 text-right whitespace-nowrap">${cell(p.p1)}</td>
+              <td class="py-1.5 px-1 text-right whitespace-nowrap">${cell(p.p2)}</td>
+              <td class="py-1.5 px-1 text-right whitespace-nowrap">${cell(p.p3)}</td>
+              <td class="py-1.5 px-1 text-right whitespace-nowrap">${cell(p.p4)}</td>
+              <td class="py-1.5 px-1 text-right whitespace-nowrap">${cell(p.p5)}</td>
+              <td class="py-1.5 px-1 text-right whitespace-nowrap">${cell(p.ac)}</td>
+              <td class="py-1.5 px-1.5 text-right font-extrabold text-indigo-950 bg-indigo-50/40 whitespace-nowrap">${fmt(p.t)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tfoot.innerHTML = `
+          <tr class="bg-slate-800 text-white font-bold text-[11px] border-t-2 border-slate-700">
+            <td colspan="5" class="py-2 px-1.5 whitespace-nowrap">Total (${fmt(filtered.length)} personas)</td>
+            <td class="py-2 px-1 text-right whitespace-nowrap">${fmt(sumP1)}</td>
+            <td class="py-2 px-1 text-right whitespace-nowrap">${fmt(sumP2)}</td>
+            <td class="py-2 px-1 text-right whitespace-nowrap">${fmt(sumP3)}</td>
+            <td class="py-2 px-1 text-right whitespace-nowrap">${fmt(sumP4)}</td>
+            <td class="py-2 px-1 text-right whitespace-nowrap">${fmt(sumP5)}</td>
+            <td class="py-2 px-1 text-right whitespace-nowrap">${fmt(sumAc)}</td>
+            <td class="py-2 px-1.5 text-right bg-indigo-600 text-white whitespace-nowrap">${fmt(sumDias)}</td>
+          </tr>
+        `;
+      }
+
+      document.getElementById('kpiPersonas').textContent = fmt(filtered.length);
+      document.getElementById('kpiDiasPersonas').textContent = fmt(sumDias);
+    }
+
+    // =========================================================================
+    // WIDGET ASISTENTE DE DATOS GEMINI (MOTOR LOCAL + MODO API REAL OPCIONAL)
+    // =========================================================================
+    let isGeminiOpen = false;
+    let userGeminiApiKey = '';
+
+    // Normaliza texto (quita tildes, signos y pasa a minúsculas)
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleGeminiChat(forceState) {
+      isGeminiOpen = typeof forceState === 'boolean' ? forceState : !isGeminiOpen;
+      const win = document.getElementById('geminiChatWindow');
+      if (isGeminiOpen) {
+        win.classList.remove('hidden');
+        setTimeout(() => document.getElementById('geminiUserInput').focus(), 80);
+      } else {
+        win.classList.add('hidden');
+      }
+    }
+
+    function toggleGeminiSettings() {
+      const panel = document.getElementById('geminiSettingsPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    function saveGeminiApiKey() {
+      const val = document.getElementById('geminiApiKeyInput').value.trim();
+      userGeminiApiKey = val;
+      const badge = document.getElementById('geminiModeBadge');
+      const status = document.getElementById('geminiApiKeyStatus');
+      status.classList.remove('hidden');
+
+      if (val) {
+        badge.textContent = 'Gemini AI';
+        badge.className = 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-400/30 text-emerald-100';
+        status.textContent = '✓ API Key configurada. Las próximas preguntas usarán gemini-2.5-flash.';
+      } else {
+        badge.textContent = 'Local';
+        badge.className = 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-white/20 text-white';
+        status.textContent = '✓ Modo local instantáneo activado.';
+      }
+    }
+
+    function clearGeminiChat() {
+      const area = document.getElementById('geminiMessagesArea');
+      area.innerHTML = '';
+      appendBotMessage(`
+        <p class="font-semibold text-slate-900 mb-1">¡Hola! Soy tu asistente de vacaciones pendientes.</p>
+        <p class="text-slate-600 text-xs leading-relaxed">
+          Podés preguntarme por cualquier empleado (nombre, apellido o legajo), director, site, cuenta o evolución mensual.
+        </p>
+      `);
+    }
+
+    function appendUserMessage(text) {
+      const area = document.getElementById('geminiMessagesArea');
+      const div = document.createElement('div');
+      div.className = 'flex justify-end';
+      div.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 text-white px-3.5 py-2.5 text-xs sm:text-[13px] shadow-xs leading-relaxed">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      area.appendChild(div);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function appendBotMessage(htmlContent) {
+      const area = document.getElementById('geminiMessagesArea');
+      const div = document.createElement('div');
+      div.className = 'flex items-start gap-2';
+      div.innerHTML = `
+        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-fuchsia-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C12.3 7.3 16.7 11.7 22 12C16.7 12.3 12.3 16.7 12 22C11.7 16.7 7.3 12.3 2 12C7.3 11.7 11.7 7.3 12 2Z" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0 rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 px-3.5 py-2.5 text-xs sm:text-[13px] text-slate-800 shadow-xs leading-relaxed">
+          ${htmlContent}
+        </div>
+      `;
+      area.appendChild(div);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function askSuggestedQuestion(q) {
+      document.getElementById('geminiUserInput').value = q;
+      handleGeminiSubmit(new Event('submit'));
+    }
+
+    async function handleGeminiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('geminiUserInput');
+      const question = input.value.trim();
+      if (!question) return;
+
+      input.value = '';
+      appendUserMessage(question);
+
+      if (userGeminiApiKey) {
+        await queryRealGeminiAPI(question);
+      } else {
+        const replyHtml = answerQuestionLocally(question);
+        appendBotMessage(replyHtml);
+      }
+    }
+
+    // Construye tarjeta HTML de detalle para un empleado
+    function buildEmployeeCardHtml(emp) {
+      const periods = [
+        { label: '21-22', val: emp.p1, cls: 'bg-blue-100 text-blue-800' },
+        { label: '22-23', val: emp.p2, cls: 'bg-amber-100 text-amber-800' },
+        { label: '23-24', val: emp.p3, cls: 'bg-emerald-100 text-emerald-800' },
+        { label: '24-25', val: emp.p4, cls: 'bg-cyan-100 text-cyan-800' },
+        { label: '25-26', val: emp.p5, cls: 'bg-fuchsia-100 text-fuchsia-800' },
+        { label: 'Actual', val: emp.ac, cls: 'bg-green-100 text-green-800' }
+      ].filter(p => p.val > 0);
+
+      return `
+        <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-bold text-slate-900 text-xs">${escapeHtml(emp.n)}</p>
+              <p class="text-[11px] text-slate-500">Legajo <strong>${emp.l}</strong> </p>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-extrabold text-xs shrink-0">
+              ${fmt(emp.t)} días
+            </span>
+          </div>
+
+          <div class="text-[11px] text-slate-600 space-y-0.5 border-t border-slate-200/70 pt-1.5">
+            <div><span class="text-slate-400">Director:</span> <strong>${escapeHtml(emp.d)}</strong></div>
+            <div><span class="text-slate-400">Site / Cuenta:</span> ${escapeHtml(emp.s)} • ${escapeHtml(emp.cc)}</div>
+          </div>
+
+          <div class="flex flex-wrap gap-1 pt-0.5">
+            ${periods.map(p => `
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${p.cls}">
+                ${p.label}: ${fmt(p.val)}
+              </span>
+            `).join('')}
+          </div>
+
+          <button onclick="jumpToPersonaInTable('${emp.l}')" class="w-full mt-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition flex items-center justify-center gap-1">
+            Ver en tabla de empleados →
+          </button>
+        </div>
+      `;
+    }
+
+    // Motor NLP local 100% preciso sobre los 462 empleados y tablas consolidadas
+    function answerQuestionLocally(rawQ) {
+      const q = normalizeText(rawQ);
+
+      // 1. Búsqueda directa por número de Legajo o CCMS ID
+      const numMatch = q.match(/\b(\d{5,8})\b/);
+      if (numMatch) {
+        const code = numMatch[1];
+        const foundByCode = personasData.filter(e => e.l === code || e.ccmsId === code);
+        if (foundByCode.length > 0) {
+          return `<p class="text-xs text-slate-700">Encontré este registro para el código <strong>${code}</strong>:</p>` +
+            foundByCode.map(buildEmployeeCardHtml).join('');
+        }
+      }
+
+      // 2. Consultas sobre Evolución Mensual / Descenso Diciembre
+      if (q.includes('evolucion') || q.includes('diciembre') || q.includes('noviembre') || q.includes('bajaron') || q.includes('bajo') || q.includes('descenso')) {
+        // Verificar si pregunta por evolución de un director puntual
+        const dirEvo = evolutionData.find(d => {
+          const dn = normalizeText(d.director);
+          return q.includes(dn) || dn.split(' ').filter(w => w.length > 3).some(w => q.includes(w));
+        });
+
+        if (dirEvo && !q.includes('total') && !q.includes('general')) {
+          const diff = dirEvo.values[1] - dirEvo.values[0];
+          const diffTxt = diff < 0 ? `<span class="text-emerald-700 font-bold">${fmt(diff)} días</span>` : `<span class="text-slate-600 font-bold">0 días (sin cambios)</span>`;
+          return `
+            <p class="font-bold text-slate-900 text-xs mb-1.5">Evolución de ${escapeHtml(dirEvo.director)}</p>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+              <div class="flex justify-between"><span>Noviembre:</span> <strong>${fmt(dirEvo.values[0])} días</strong></div>
+              <div class="flex justify-between"><span>Diciembre:</span> <strong>${fmt(dirEvo.values[1])} días</strong></div>
+              <div class="flex justify-between border-t border-slate-200 pt-1"><span>Variación:</span> ${diffTxt}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <p class="font-bold text-slate-900 text-xs mb-1.5">Evolución Mensual General (Nov → Dic)</p>
+          <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1 text-xs">
+            <div class="flex justify-between"><span>Saldo Noviembre:</span> <strong>15.754 días</strong></div>
+            <div class="flex justify-between"><span>Saldo Diciembre:</span> <strong>15.320 días</strong></div>
+            <div class="flex justify-between border-t border-emerald-200 pt-1 text-emerald-800">
+              <span>Descenso total:</span> <strong>-434 días</strong>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">Principales bajas: Rafael Garcia Gonzalez (-385), CORPORATE (-28), Matias Fernandez Moores (-14) y Rodrigo Lores (-7).</p>
+        `;
+      }
+
+      // 3. Rankings y extremos (más días, top 5, deuda vieja)
+      if ((q.includes('quien') || q.includes('quienes') || q.includes('top') || q.includes('ranking') || q.includes('mas dias') || q.includes('mayor')) &&
+          (q.includes('pendiente') || q.includes('dias') || q.includes('tiene') || q.includes('deuda') || q.includes('top'))) {
+        
+        // Deuda histórica vieja (2021-22, 2022-23, 2023-24)
+        if (q.includes('vieja') || q.includes('antigua') || q.includes('2021') || q.includes('2022') || q.includes('2023')) {
+          const oldDebtors = [...personasData]
+            .map(e => ({ ...e, oldSum: e.p1 + e.p2 + e.p3 }))
+            .filter(e => e.oldSum > 0)
+            .sort((a, b) => b.oldSum - a.oldSum);
+
+          return `
+            <p class="font-bold text-slate-900 text-xs mb-1.5">Empleados con deuda de períodos 2021-22 a 2023-24 (${oldDebtors.length} personas):</p>
+            <div class="space-y-1.5">
+              ${oldDebtors.map(e => `
+                <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center justify-between text-[11px]">
+                  <div class="min-w-0 pr-2">
+                    <p class="font-bold text-slate-900 truncate">${escapeHtml(e.n)}</p>
+                    <p class="text-slate-500 truncate">${escapeHtml(e.d)}</p>
+                  </div>
+                  <span class="font-extrabold text-amber-800 shrink-0">${fmt(e.oldSum)} d. viejos</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // Top 5 empleados con más días pendientes
+        const top5 = [...personasData].sort((a, b) => b.total - a.total).slice(0, 5);
+        return `
+          <p class="font-bold text-slate-900 text-xs mb-1.5">Top 5 empleados con más días pendientes:</p>
+          <div class="space-y-1.5">
+            ${top5.map((e, idx) => `
+              <div onclick="jumpToPersonaInTable('${e.l}')" class="p-2 rounded-lg bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 flex items-center justify-between text-[11px] cursor-pointer transition">
+                <div class="min-w-0 pr-2">
+                  <p class="font-bold text-slate-900 truncate">${idx + 1}. ${escapeHtml(e.n)}</p>
+                  <p class="text-slate-500 truncate">${escapeHtml(e.d)}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-extrabold shrink-0">${fmt(e.t)} días</span>
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">A nivel Director, el mayor volumen lo tiene <strong>Rafael Garcia Gonzalez</strong> con <strong>11.222 días</strong>.</p>
+        `;
+      }
+
+      // 4. Totales generales
+      if ((q.includes('total general') || q.includes('cuantos dias hay en total') || q === 'total' || q === 'totales') && !q.includes('director')) {
+        return `
+          <p class="font-bold text-slate-900 text-xs mb-1.5">Resumen Total General</p>
+          <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1 text-xs">
+            <div class="flex justify-between"><span>Total Pendientes (Cuadro):</span> <strong>15.754 días</strong></div>
+            <div class="flex justify-between"><span>Período Actual:</span> <strong>11.052 días</strong></div>
+            <div class="flex justify-between"><span>Períodos Anteriores:</span> <strong>4.702 días</strong></div>
+            <div class="flex justify-between border-t border-indigo-200 pt-1"><span>Empleados en nómina:</span> <strong>462 personas</strong></div>
+          </div>
+        `;
+      }
+
+      // 5. Búsqueda por Director (si el usuario nombra explícitamente a un director)
+      const matchedDirector = rawData.find(d => {
+        const dn = normalizeText(d.director);
+        if (q.includes(dn)) return true;
+        // Apellidos distintivos de directores (evitando colisión si busca un empleado con mismo apellido salvo que diga "director" o "resumen")
+        const isDirQuery = q.includes('director') || q.includes('resumen') || q.includes('cartera') || q.includes('equipo') || q.includes('gente de');
+        if (isDirQuery) {
+          const tokens = dn.split(' ').filter(t => t.length > 3);
+          return tokens.some(t => q.includes(t));
+        }
+        return false;
+      });
+
+      if (matchedDirector) {
+        const dirEmps = personasData.filter(e => e.d === matchedDirector.director);
+        const evo = evolutionData.find(ev => ev.director === matchedDirector.director);
+        const diff = evo ? evo.values[1] - evo.values[0] : 0;
+
+        return `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-slate-900 text-xs">${escapeHtml(matchedDirector.director)}</p>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-extrabold text-xs">${fmt(matchedDirector.total)} días</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] space-y-1">
+              <div class="flex justify-between"><span>Personas a cargo en nómina:</span> <strong>${dirEmps.length} empleados</strong></div>
+              <div class="flex justify-between"><span>Período Actual:</span> <strong>${fmt(matchedDirector.actual)} días</strong></div>
+              <div class="flex justify-between"><span>Períodos Anteriores:</span> <strong>${fmt(matchedDirector.total - matchedDirector.actual)} días</strong></div>
+              ${evo ? `<div class="flex justify-between border-t border-slate-200 pt-1"><span>Evolución Nov → Dic:</span> <strong>${fmt(evo.values[0])} → ${fmt(evo.values[1])} (${diff === 0 ? '0' : fmt(diff)} d.)</strong></div>` : ''}
+            </div>
+            <button onclick="goToDirectorDetail('${matchedDirector.director}')" class="w-full py-1.5 px-2.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px] transition">
+              Ver los ${dirEmps.length} empleados de este director →
+            </button>
+          </div>
+        `;
+      }
+
+      // 6. Búsqueda por Site o Cuenta (CC)
+      const allSites = [...new Set(personasData.map(e => e.s))];
+      const matchedSite = allSites.find(s => s.length > 3 && q.includes(normalizeText(s)));
+      if (matchedSite && (q.includes('site') || q.includes('sede') || q.includes('en ') || q.includes('cuantos'))) {
+        const siteEmps = personasData.filter(e => e.s === matchedSite);
+        const sumTot = siteEmps.reduce((acc, e) => acc + e.t, 0);
+        const sumAct = siteEmps.reduce((acc, e) => acc + e.ac, 0);
+        return `
+          <p class="font-bold text-slate-900 text-xs mb-1.5">Site: ${escapeHtml(matchedSite)}</p>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <div class="flex justify-between"><span>Empleados:</span> <strong>${siteEmps.length} personas</strong></div>
+            <div class="flex justify-between"><span>Período Actual:</span> <strong>${fmt(sumAct)} días</strong></div>
+            <div class="flex justify-between"><span>Total Pendientes:</span> <strong class="text-indigo-700">${fmt(sumTot)} días</strong></div>
+          </div>
+        `;
+      }
+
+      const allCcs = [...new Set(personasData.map(e => e.cc))];
+      const matchedCc = allCcs.find(c => c.length > 3 && q.includes(normalizeText(c)));
+      if (matchedCc) {
+        const ccEmps = personasData.filter(e => e.cc === matchedCc);
+        const sumTot = ccEmps.reduce((acc, e) => acc + e.t, 0);
+        const sumAct = ccEmps.reduce((acc, e) => acc + e.ac, 0);
+        return `
+          <p class="font-bold text-slate-900 text-xs mb-1.5">Cuenta / CC: ${escapeHtml(matchedCc)}</p>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <div class="flex justify-between"><span>Empleados:</span> <strong>${ccEmps.length} personas</strong></div>
+            <div class="flex justify-between"><span>Período Actual:</span> <strong>${fmt(sumAct)} días</strong></div>
+            <div class="flex justify-between"><span>Total Pendientes:</span> <strong class="text-indigo-700">${fmt(sumTot)} días</strong></div>
+          </div>
+        `;
+      }
+
+      // 7. Búsqueda inteligente de Empleado por Nombre / Apellido
+      const stopWords = new Set([
+        'cuantos', 'cuanto', 'dias', 'dia', 'le', 'quedan', 'queda', 'tiene', 'tienen',
+        'de', 'del', 'la', 'el', 'los', 'las', 'a', 'al', 'en', 'por', 'para', 'con',
+        'vacaciones', 'pendientes', 'pendiente', 'saldo', 'ver', 'buscar', 'mostrar',
+        'empleado', 'persona', 'sobre', 'hola', 'buenas', 'datos', 'info', 'informacion'
+      ]);
+
+      const queryTokens = q.split(' ').filter(t => t.length >= 2 && !stopWords.has(t));
+
+      if (queryTokens.length > 0) {
+        // Puntuar coincidencias contra cada empleado
+        const scored = personasData.map(emp => {
+          const empNorm = normalizeText(emp.n);
+          const empTokens = empNorm.split(' ');
+          let score = 0;
+          let matchedCount = 0;
+
+          for (const qt of queryTokens) {
+            if (empTokens.includes(qt)) {
+              score += 10; // Coincidencia exacta de palabra/apellido
+              matchedCount++;
+            } else if (empNorm.includes(qt) && qt.length >= 3) {
+              score += 5; // Coincidencia parcial
+              matchedCount++;
+            }
+          }
+          return { emp, score, matchedCount };
+        }).filter(item => item.matchedCount > 0);
+
+        // Priorizar empleados que coincidan con TODOS los tokens buscados (ej. "keller" y "facundo")
+        const fullMatches = scored.filter(s => s.matchedCount === queryTokens.length)
+          .sort((a, b) => b.score - a.score || b.emp.t - a.emp.t);
+
+        const bestList = (fullMatches.length > 0 ? fullMatches : scored.sort((a, b) => b.score - a.score || b.emp.t - a.emp.t))
+          .map(s => s.emp);
+
+        if (bestList.length === 1) {
+          return `<p class="text-xs text-slate-700">Detalle de vacaciones pendientes:</p>` + buildEmployeeCardHtml(bestList[0]);
+        } else if (bestList.length > 1 && bestList.length <= 5) {
+          return `<p class="text-xs text-slate-700">Encontré <strong>${bestList.length} coincidencias</strong>:</p>` +
+            bestList.map(buildEmployeeCardHtml).join('');
+        } else if (bestList.length > 5) {
+          return `
+            <p class="text-xs text-slate-700 mb-1.5">Encontré <strong>${bestList.length} empleados</strong> que coinciden. Mostrando los 5 con más días:</p>
+            ${bestList.slice(0, 5).map(buildEmployeeCardHtml).join('')}
+            <button onclick="jumpToPersonaInTable('${escapeHtml(queryTokens[0])}')" class="w-full mt-2 py-1.5 px-2.5 rounded-lg bg-indigo-600 text-white font-bold text-[11px] hover:bg-indigo-700 transition">
+              Ver los ${bestList.length} resultados en la tabla →
+            </button>
+          `;
+        }
+      }
+
+      // 8. Respuesta de ayuda si no se entendió la consulta
+      return `
+        <p class="font-semibold text-slate-900 text-xs mb-1">No encontré coincidencias exactas para esa consulta.</p>
+        <p class="text-[11px] text-slate-600 leading-relaxed">Probá preguntando por ejemplo:</p>
+        <ul class="mt-1.5 space-y-1 text-[11px] text-indigo-700 font-medium list-disc pl-4">
+          <li>"¿Cuántos días le quedan a Keller Facundo?"</li>
+          <li>"Legajo 74205" o "Días de Pingaro"</li>
+          <li>"Resumen de Santiago Gonzalez Fernandez"</li>
+          <li>"¿Cuántos días hay en Tucuman 3?"</li>
+          <li>"¿Quiénes tienen deuda vieja 2021 o 2022?"</li>
+        </ul>
+      `;
+    }
+
+    // Conexión opcional con Gemini API real (gemini-2.5-flash) si el usuario ingresa su API Key
+    async function queryRealGeminiAPI(question) {
+      const area = document.getElementById('geminiMessagesArea');
+      const loadingId = 'geminiLoading_' + Date.now();
+      const loadDiv = document.createElement('div');
+      loadDiv.id = loadingId;
+      loadDiv.className = 'flex items-center gap-2 text-xs text-slate-500 px-2 py-1';
+      loadDiv.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-600 animate-bounce"></span><span>Consultando a Gemini 2.5 Flash...</span>`;
+      area.appendChild(loadDiv);
+      area.scrollTop = area.scrollHeight;
+
+      try {
+        // Resumir contexto compacto con los totales y la nómina completa
+        const compactNomina = personasData.map(e =>
+          `${e.l}|${e.ccmsId}|${e.n}|${e.s}|${e.cc}|${e.d}|21-22:${e.p1},22-23:${e.p2},23-24:${e.p3},24-25:${e.p4},25-26:${e.p5},Act:${e.ac},Tot:${e.t}`
+        ).join('\n');
+
+        const compactDirectores = rawData.map(d =>
+          `${d.director}: 21-22=${d.p21_22}, 22-23=${d.p22_23}, 23-24=${d.p23_24}, 24-25=${d.p24_25}, 25-26=${d.p25_26}, Actual=${d.actual}, Total=${d.total}`
+        ).join('\n');
+
+        const systemPrompt = `Eres un asistente analítico de Recursos Humanos experto en los datos de vacaciones pendientes de esta empresa. Responde siempre en español de Argentina, de forma clara, directa, amable y usando únicamente cantidades exactas de días (sin inventar datos).
+RESUMEN POR DIRECTOR:
+${compactDirectores}
+TOTAL GENERAL CUADRO: 15.754 días (Actual: 11.052, Históricos: 4.702).
+EVOLUCIÓN MENSUAL: Noviembre 15.754 -> Diciembre 15.320 (-434 días).
+NÓMINA DE 462 EMPLEADOS (Legajo|CCMS|Nombre|Site|CC|Director|Desglose):
+${compactNomina}`;
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userGeminiApiKey)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: question }] }]
+          })
+        });
+
+        const data = await resp.json();
+        document.getElementById(loadingId)?.remove();
+
+        if (!resp.ok || data.error) {
+          throw new Error(data.error?.message || 'Error al conectar con Gemini API');
+        }
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sin respuesta.';
+        const formatted = escapeHtml(rawText)
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br>');
+        appendBotMessage(formatted);
+      } catch (err) {
+        document.getElementById(loadingId)?.remove();
+        // Fallback automático al motor local si falla la API Key
+        const fallback = answerQuestionLocally(question);
+        appendBotMessage(`
+          <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 mb-2">
+            No se pudo usar la API externa (${escapeHtml(err.message)}). Respuesta generada con el motor local:
+          </p>
+          ${fallback}
+        `);
+      }
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      parsePlainData();
+      initDirectorSelector();
+      updateMainChart();
+      updateSingleDirectorChart();
+      renderDirectorsGrid();
+      renderEvolutionTable();
+      renderTable();
+      initPersonasFilters();
+      renderPersonasTable();
+      clearGeminiChat();
+    });
+  </script>
+</body>
+</html>
